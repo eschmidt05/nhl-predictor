@@ -84,3 +84,97 @@ def metrics(pairs: list[tuple[float, int]]) -> dict:
     n = len(pairs)
     return {"accuracy": correct / n, "log_loss": log_loss_sum / n, "brier": brier_sum / n}
 
+
+def evaluate(predictions: list[dict], games: list, first_season: int, last_season: int) -> dict:
+    """Score predictions on the given seasons.
+    The baseline is scored on exactly the same games as the model.
+    Unpredicted counts scored games in the range that had no prediction. A backtest should have none.
+    """
+    pairs = scored_pairs(predictions, games, first_season, last_season)
+    eligible = sum(in_seasons(game, first_season, last_season) and is_scored(game) for game in games)
+    baseline_p, baseline_games = home_win_rate_before(games, first_season)
+    baseline = metrics([(baseline_p, home_win) for _, home_win in pairs]) #
+    baseline["p_home"] = baseline_p
+    baseline["from_games"] = baseline_games
+
+    return {
+        "first_season": first_season,
+        "last_season": last_season,
+        "games": len(pairs),
+        "unpredicted": eligible - len(pairs),
+        "model": metrics(pairs),
+        "baseline": baseline,
+    }
+
+
+def calibration_table(
+        predictions: list[dict], games: list, first_season: int, last_season: int, width: float = 0.05
+) -> list[dict]:
+    """Group predictions into probability buckets and compare predicted with actual.
+    
+    A calibrated model's 60% predictions come true about 60% of the time. Each row has
+    the bucket's bounds, the number of games, the mean predicted probability and the
+    actual home win rate. Empty buckets are left out.
+    """
+    last_bucket = round(1 / width) - 1
+    buckets: dict[int, list[tuple[float, int]]] = {}
+    for p_home, home_win in scored_pairs(predictions, games, first_season, last_season):
+        index = min(int(p_home / width + 1e-9), last_bucket)
+        buckets.setdefault(index, []).append((p_home, home_win))
+
+    table = []
+    for index in sorted(buckets):
+        pairs = buckets[index]
+        table.append({
+            "low": round(index * width, 4),
+            "high": round((index + 1) * width, 4),
+            "games": len(pairs),
+            "predicted": sum(p_home for p_home, _ in pairs) / len(pairs),
+            "actual": sum(home_win for _, home_win in pairs) / len(pairs),
+        })
+    return table
+
+
+# --- printing ----------------------------------------------------------------------
+
+def format_results(title: str, results: dict[str, dict]) -> str:
+    """A small table: one line per model, then the baseline on the same games.
+
+    `results` maps a model name to what evaluate() returned for it. Refuses to print models
+    scored on different seasons or games, because the table would look fair when it is not.
+    """
+    first = next(iter(results.values()))
+    for name, result in results.items():
+        same_range = (result["first_season"], result["last_season"]) == (
+            first["first_season"], first["last_season"])
+        if not same_range or result["games"] != first["games"]:
+            raise ValueError(f"{name} was scored on different games from the other models")
+
+    seasons = season_label(first["first_season"])
+    if first["last_season"] != first["first_season"]:
+        seasons += f" to {season_label(first['last_season'])}"
+    lines = [f"{title}, {seasons}: {first['games']:,} regular-season games"]
+    if first["games"] == 0:
+        return lines[0]
+
+    lines.append(f"  {'':<14}{'accuracy':>9}{'log loss':>10}{'Brier':>9}")
+    for name, result in results.items():
+        lines.append(_format_row(name, result["model"]))
+    baseline = first["baseline"]
+    lines.append(
+        _format_row("always home", baseline)
+        + f"   constant p_home = {baseline['p_home']:.3f}, from {baseline['from_games']:,} earlier games"
+    )
+    return "\n".join(lines)
+
+
+def _format_row(name: str, scores: dict) -> str:
+    return f"  {name:<14}{scores['accuracy']:>9.1%}{scores['log_loss']:>10.4f}{scores['brier']:>9.4f}"
+
+
+def format_calibration(table: list[dict]) -> str:
+    lines = [f"  {'predicted':<13}{'games':>7}{'mean p':>9}{'actual':>9}"]
+    for row in table:
+        bucket = f"{row['low']:.2f}-{row['high']:.2f}"
+        lines.append(f"  {bucket:<13}{row['games']:>7,}{row['predicted']:>9.3f}{row['actual']:>9.3f}")
+    return "\n".join(lines)

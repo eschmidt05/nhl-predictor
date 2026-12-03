@@ -2,7 +2,7 @@
 
 Usage:
     python -m nhlpred.elo           # validation and test results next to the baseline
-    python -m nhlpred.elo --plot reports/caliibration_elo.png
+    python -m nhlpred.elo --plot reports/calibration_elo.png
 """
 
 START_RATING = 1500

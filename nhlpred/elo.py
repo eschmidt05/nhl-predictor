@@ -5,6 +5,15 @@ Usage:
     python -m nhlpred.elo --plot reports/calibration_elo.png
 """
 
+import argparse
+from pathlib import Path
+
+from nhlpred import DB_PATH
+from nhlpred.db import connect, load_completed_games
+from nhlpred.evaluate import (
+    TEST_SEASONS, VALIDATION_SEASONS, calibration_table, evaluate, format_calibration, format_results,
+)
+
 START_RATING = 1500
 K = 6
 HOME_ADV = 28
@@ -70,5 +79,38 @@ def model_version(k: float = K, carry_over: float = CARRY_OVER, home_adv: float 
     return f"k={k:g};home_adv={home_adv:g};carry_over={carry_over:.3f}"
 
 
-def main() -> None:
+def main(argv: list[str] | None = None) -> None:
     """Load completed_games, run Elo, print Elo vs. the home baseline."""
+    parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    parser.add_argument("--db", type=Path, default=DB_PATH)
+    parser.add_argument("--plot", type=Path, default=None,
+                        help="also save a calibration chart of the test seasons to this PNG")
+    args = parser.parse_args(argv)
+
+    conn = connect(args.db)
+    try:
+        games = load_completed_games(conn)
+    finally:
+        conn.close()
+    if not games:
+        print("No completed games yet. Run 'python -m nhlpred.ingest' first.")
+        return
+
+    predictions, _ = run_elo(games)
+    print(f"Elo with {model_version()}\n")
+    print(format_results("Validation", {"elo": evaluate(predictions, games, *VALIDATION_SEASONS)}))
+    print()
+    print(format_results("Test", {"elo": evaluate(predictions, games, *TEST_SEASONS)}))
+    latest_season = games[-1]["season"]
+    if latest_season > TEST_SEASONS[1]:
+        print()
+        print(format_results("Season in progress (backtest, not live)",
+              {"elo": evaluate(predictions, games, latest_season, latest_season)}))
+
+    table = calibration_table(predictions, games, *TEST_SEASONS)
+    print("\nCalibration on the test seasons (predicted vs. actual home win rate):")
+    print(format_calibration(table))
+
+
+if __name__ == "__main__":
+    main()

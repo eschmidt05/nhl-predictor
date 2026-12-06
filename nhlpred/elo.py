@@ -15,9 +15,10 @@ from nhlpred.evaluate import (
 )
 
 START_RATING = 1500
-K = 6
-HOME_ADV = 28
-CARRY_OVER = 2 / 3
+# Frozen settings chosen by tune_elo
+K = 11
+HOME_ADV = 25
+CARRY_OVER = 0.8
 TEAM_ALIASES = {"ARI": "UTA"}
 
 

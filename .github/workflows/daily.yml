@@ -1,0 +1,71 @@
+name: daily predictions
+
+# Runs the daily job and commits the new predictions to live/.
+# The commit is the public proof that each prediction existed before its game.
+
+on:
+  schedule:
+    # Cron times are UTC and never follow daylight saving. GitHub may also start a
+    # scheduled run late, or occasionally skip one, which is why there are three.
+    # Each run only predicts games that have not started, and a game is only ever
+    # predicted once, so extra runs are harmless.
+    - cron: "17 9 * * *"    # 4:17 am EST / 5:17 am EDT. Last night's games are final; nothing has started.
+    - cron: "17 14 * * *"   # 9:17 am EST / 10:17 am EDT. Backup, still ahead of the noon matinees.
+    - cron: "47 20 * * *"   # 3:47 pm EST / 4:47 pm EDT. Last chance before the evening games.
+  workflow_dispatch:         # adds a "Run workflow" button on the Actions tab
+
+permissions:
+  contents: write            # needed to push the commit; nothing else is granted
+
+concurrency:
+  group: daily-predictions   # never two runs at once: both would try to push
+  cancel-in-progress: false
+
+jobs:
+  predict:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+          cache: pip
+
+      - run: pip install -r requirements.txt
+
+      # data/ is not in git, and every run starts on a fresh machine. Restoring it saves
+      # downloading eleven seasons again. It is only a shortcut: if the cache is ever
+      # lost, the job sees an empty database and pulls everything (about five minutes).
+      - uses: actions/cache@v4
+        with:
+          path: data
+          key: nhl-data-${{ github.run_id }}
+          restore-keys: nhl-data-
+
+      # Elo only for now. When nhlpred/models.py exists, change this to
+      # `--models elo,logreg` so logistic regression builds its own live record beside Elo.
+      - run: python -m nhlpred.daily --models elo
+
+      # A second guard on top of the code: the log may gain lines, never lose or change one.
+      - name: Refuse to commit if an existing prediction changed
+        run: |
+          deleted=$(git diff --numstat HEAD -- live/predictions.csv | cut -f2)
+          if [ "${deleted:-0}" != "0" ]; then
+            echo "::error::live/predictions.csv changed or lost $deleted existing line(s)"
+            exit 1
+          fi
+
+      - name: Commit the new predictions
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add live
+          if git diff --cached --quiet; then
+            echo "Nothing new to commit."
+            exit 0
+          fi
+          git commit -m "data: live predictions $(date -u +%Y-%m-%d)"
+          git pull --rebase
+          git push

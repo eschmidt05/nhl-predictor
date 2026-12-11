@@ -1,0 +1,4 @@
+# The live record must have identical bytes on Windows and Linux, so git never
+# converts its line endings.
+live/*.csv  text eol=lf
+live/*.json text eol=lf

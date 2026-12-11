@@ -34,7 +34,11 @@ def home_win_probability(home_rating: float, away_rating: float, home_adv=HOME_A
 def run_elo(games: list, k=K, carry_over=CARRY_OVER, home_adv=HOME_ADV
             ) -> tuple[list[dict], dict[str, float]]:
     """Walk games in date order. For each, record the pre-game ratings and
-    probability, then update the ratings. Regress towards 1500 at each new season."""
+    probability, then update the ratings. Regress towards 1500 at each new season.
+
+    A game whose home_win is None has not been played. It gets a prediction like any
+    other game but teaches the ratings nothing. That is how the daily job predicts
+    tonight's games with the exact code the backtest uses, so the two cannot drift apart."""
     games = sorted(games, key=lambda game: (game["game_date"], game["game_id"]))
     ratings: dict[str, float] = {}
     predictions = []
@@ -67,6 +71,9 @@ def run_elo(games: list, k=K, carry_over=CARRY_OVER, home_adv=HOME_ADV
             "p_home": p,
             "home_win": game["home_win"],
         })
+
+        if game["home_win"] is None:
+            continue  # not played yet: predicted above, nothing to learn from
 
         change = k * (game["home_win"] - p)
         ratings[home] = home_rating + change

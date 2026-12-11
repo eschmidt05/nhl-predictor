@@ -136,3 +136,29 @@ def test_utah_inherits_arizonas_rating():
     assert preds[1]["home_rating"] == pytest.approx(START_RATING + 0.5 * (ari_after - START_RATING))
     assert "ARI" not in ratings
     assert preds[0]["home_team"] == "ARI"  # the record keeps the name as played
+
+
+# --- run_elo: games that have not been played yet (the daily job) ----------------------
+
+def test_an_unplayed_game_is_predicted_but_teaches_the_ratings_nothing():
+    played = [game(1, 20252026, "TOR", "MTL", 1)]
+    tonight = game(2, 20252026, "MTL", "TOR", home_win=None)
+
+    _, ratings_before = run_elo(played)
+    preds, ratings_after = run_elo(played + [tonight])
+
+    assert preds[1]["home_win"] is None
+    assert 0 < preds[1]["p_home"] < 1
+    assert ratings_after == ratings_before
+
+
+def test_a_live_prediction_equals_the_backtest_prediction_for_the_same_game():
+    # The promise behind the track record: what the daily job says before a game is
+    # exactly what the backtest says about that game afterwards. The new-season case
+    # matters most, because the regression toward 1500 has to happen in both.
+    played = [game(1, 20242025, "TOR", "MTL", 1), game(2, 20242025, "BOS", "TOR", 0)]
+    before = run_elo(played + [game(3, 20252026, "TOR", "BOS", home_win=None)])[0][2]
+    after = run_elo(played + [game(3, 20252026, "TOR", "BOS", home_win=1)])[0][2]
+
+    assert before["p_home"] == after["p_home"]
+    assert before["home_rating"] == after["home_rating"]

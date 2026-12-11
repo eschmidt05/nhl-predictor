@@ -1,0 +1,2 @@
+game_id,model,model_version,p_home,home_team,away_team,game_date,start_time_utc,created_at
+2026020509,elo,k=11;home_adv=25;carry_over=0.800,0.438523,SEA,WSH,2026-12-10,2026-12-11T02:30:00Z,2026-12-11T02:01:38Z

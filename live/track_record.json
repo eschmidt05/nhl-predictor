@@ -8,32 +8,44 @@
         "k=11;home_adv=25;carry_over=0.800"
       ],
       "since": "2026-12-10",
-      "predictions": 1,
-      "graded": 0,
+      "predictions": 2,
+      "graded": 1,
       "pending": 1,
       "outside_headline": 0,
-      "missed": 0,
+      "missed": 10,
       "result": {
         "first_season": 20262027,
         "last_season": 20262027,
-        "games": 0,
-        "unpredicted": 495,
+        "games": 1,
+        "unpredicted": 505,
         "model": {
-          "accuracy": null,
-          "log_loss": null,
-          "brier": null
+          "accuracy": 1.0,
+          "log_loss": 0.5771844673522991,
+          "brier": 0.19230242152899998
         },
         "baseline": {
-          "accuracy": null,
-          "log_loss": null,
-          "brier": null,
+          "accuracy": 0.0,
+          "log_loss": 0.776787237520077,
+          "brier": 0.29172839451657984,
           "p_home": 0.5401188707280832,
           "from_games": 13460
         }
       }
     }
   },
-  "recent": [],
+  "recent": [
+    {
+      "game_id": 2026020509,
+      "game_date": "2026-12-10",
+      "home_team": "SEA",
+      "away_team": "WSH",
+      "p_home": 0.438523,
+      "home_score": 3,
+      "away_score": 6,
+      "home_win": 0,
+      "in_headline": true
+    }
+  ],
   "ratings": [
     {
       "team": "CAR",
@@ -52,68 +64,72 @@
       "rating": 1562.5
     },
     {
-      "team": "MIN",
-      "rating": 1554.0
-    },
-    {
       "team": "OTT",
-      "rating": 1552.2
-    },
-    {
-      "team": "TBL",
-      "rating": 1550.0
+      "rating": 1557.2
     },
     {
       "team": "EDM",
-      "rating": 1547.4
+      "rating": 1552.8
+    },
+    {
+      "team": "MIN",
+      "rating": 1547.9
+    },
+    {
+      "team": "TBL",
+      "rating": 1543.6
     },
     {
       "team": "VGK",
-      "rating": 1542.7
+      "rating": 1537.8
     },
     {
       "team": "FLA",
-      "rating": 1532.5
+      "rating": 1536.5
     },
     {
       "team": "WSH",
-      "rating": 1524.4
-    },
-    {
-      "team": "STL",
-      "rating": 1520.8
+      "rating": 1529.3
     },
     {
       "team": "BOS",
-      "rating": 1517.7
+      "rating": 1524.1
+    },
+    {
+      "team": "STL",
+      "rating": 1515.3
     },
     {
       "team": "MTL",
-      "rating": 1517.2
+      "rating": 1510.5
     },
     {
       "team": "BUF",
-      "rating": 1515.9
+      "rating": 1510.5
     },
     {
       "team": "UTA",
-      "rating": 1496.8
+      "rating": 1502.3
     },
     {
       "team": "CBJ",
-      "rating": 1494.3
+      "rating": 1500.4
     },
     {
       "team": "NSH",
-      "rating": 1485.8
-    },
-    {
-      "team": "NYI",
-      "rating": 1483.5
+      "rating": 1489.6
     },
     {
       "team": "WPG",
-      "rating": 1482.7
+      "rating": 1486.8
+    },
+    {
+      "team": "NYI",
+      "rating": 1477.1
+    },
+    {
+      "team": "ANA",
+      "rating": 1474.5
     },
     {
       "team": "LAK",
@@ -124,24 +140,20 @@
       "rating": 1472.1
     },
     {
-      "team": "ANA",
-      "rating": 1467.8
-    },
-    {
       "team": "PIT",
-      "rating": 1464.6
+      "rating": 1460.5
     },
     {
-      "team": "SEA",
-      "rating": 1456.5
+      "team": "CGY",
+      "rating": 1459.0
     },
     {
       "team": "PHI",
       "rating": 1452.8
     },
     {
-      "team": "CGY",
-      "rating": 1452.6
+      "team": "SEA",
+      "rating": 1451.7
     },
     {
       "team": "DET",
@@ -157,11 +169,11 @@
     },
     {
       "team": "CHI",
-      "rating": 1414.3
+      "rating": 1410.3
     },
     {
       "team": "VAN",
-      "rating": 1352.4
+      "rating": 1348.6
     }
   ]
 }

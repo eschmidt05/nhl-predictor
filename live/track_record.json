@@ -8,25 +8,25 @@
         "k=11;home_adv=25;carry_over=0.800"
       ],
       "since": "2026-12-10",
-      "predictions": 2,
-      "graded": 1,
-      "pending": 1,
+      "predictions": 15,
+      "graded": 2,
+      "pending": 13,
       "outside_headline": 0,
-      "missed": 10,
+      "missed": 13,
       "result": {
         "first_season": 20262027,
         "last_season": 20262027,
-        "games": 1,
-        "unpredicted": 505,
+        "games": 2,
+        "unpredicted": 508,
         "model": {
-          "accuracy": 1.0,
-          "log_loss": 0.5771844673522991,
-          "brier": 0.19230242152899998
+          "accuracy": 0.5,
+          "log_loss": 0.6465883092224647,
+          "brier": 0.22686147668899997
         },
         "baseline": {
-          "accuracy": 0.0,
-          "log_loss": 0.776787237520077,
-          "brier": 0.29172839451657984,
+          "accuracy": 0.5,
+          "log_loss": 0.6963766350956153,
+          "brier": 0.25160952378849666,
           "p_home": 0.5401188707280832,
           "from_games": 13460
         }
@@ -34,6 +34,17 @@
     }
   },
   "recent": [
+    {
+      "game_id": 2026020513,
+      "game_date": "2026-12-11",
+      "home_team": "SJS",
+      "away_team": "LAK",
+      "p_home": 0.488707,
+      "home_score": 5,
+      "away_score": 2,
+      "home_win": 1,
+      "in_headline": true
+    },
     {
       "game_id": 2026020509,
       "game_date": "2026-12-10",
@@ -49,7 +60,7 @@
   "ratings": [
     {
       "team": "CAR",
-      "rating": 1640.9
+      "rating": 1643.7
     },
     {
       "team": "COL",
@@ -124,44 +135,44 @@
       "rating": 1486.8
     },
     {
-      "team": "NYI",
-      "rating": 1477.1
+      "team": "NYR",
+      "rating": 1477.6
     },
     {
       "team": "ANA",
       "rating": 1474.5
     },
     {
-      "team": "LAK",
-      "rating": 1473.6
+      "team": "NYI",
+      "rating": 1474.3
     },
     {
-      "team": "NYR",
-      "rating": 1472.1
+      "team": "LAK",
+      "rating": 1467.9
     },
     {
       "team": "PIT",
       "rating": 1460.5
     },
     {
-      "team": "CGY",
-      "rating": 1459.0
+      "team": "PHI",
+      "rating": 1458.0
     },
     {
-      "team": "PHI",
-      "rating": 1452.8
+      "team": "CGY",
+      "rating": 1453.8
     },
     {
       "team": "SEA",
       "rating": 1451.7
     },
     {
-      "team": "DET",
-      "rating": 1443.0
+      "team": "SJS",
+      "rating": 1446.3
     },
     {
-      "team": "SJS",
-      "rating": 1440.7
+      "team": "DET",
+      "rating": 1437.5
     },
     {
       "team": "TOR",

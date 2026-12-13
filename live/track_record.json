@@ -9,24 +9,24 @@
       ],
       "since": "2026-12-10",
       "predictions": 15,
-      "graded": 2,
-      "pending": 13,
+      "graded": 6,
+      "pending": 9,
       "outside_headline": 0,
       "missed": 13,
       "result": {
         "first_season": 20262027,
         "last_season": 20262027,
-        "games": 2,
+        "games": 6,
         "unpredicted": 508,
         "model": {
           "accuracy": 0.5,
-          "log_loss": 0.6465883092224647,
-          "brier": 0.22686147668899997
+          "log_loss": 0.6978796402408011,
+          "brier": 0.2517686680663333
         },
         "baseline": {
-          "accuracy": 0.5,
-          "log_loss": 0.6963766350956153,
-          "brier": 0.25160952378849666,
+          "accuracy": 0.3333333333333333,
+          "log_loss": 0.7231801692371026,
+          "brier": 0.26498248069785774,
           "p_home": 0.5401188707280832,
           "from_games": 13460
         }
@@ -34,6 +34,50 @@
     }
   },
   "recent": [
+    {
+      "game_id": 2026020517,
+      "game_date": "2026-12-12",
+      "home_team": "MIN",
+      "away_team": "WPG",
+      "p_home": 0.621512,
+      "home_score": 3,
+      "away_score": 1,
+      "home_win": 1,
+      "in_headline": true
+    },
+    {
+      "game_id": 2026020516,
+      "game_date": "2026-12-12",
+      "home_team": "TBL",
+      "away_team": "PIT",
+      "p_home": 0.650674,
+      "home_score": 1,
+      "away_score": 2,
+      "home_win": 0,
+      "in_headline": true
+    },
+    {
+      "game_id": 2026020515,
+      "game_date": "2026-12-12",
+      "home_team": "CBJ",
+      "away_team": "MTL",
+      "p_home": 0.52135,
+      "home_score": 2,
+      "away_score": 5,
+      "home_win": 0,
+      "in_headline": true
+    },
+    {
+      "game_id": 2026020514,
+      "game_date": "2026-12-12",
+      "home_team": "BOS",
+      "away_team": "NJD",
+      "p_home": 0.46739,
+      "home_score": 3,
+      "away_score": 5,
+      "home_win": 0,
+      "in_headline": true
+    },
     {
       "game_id": 2026020513,
       "game_date": "2026-12-11",
@@ -68,7 +112,7 @@
     },
     {
       "team": "NJD",
-      "rating": 1571.8
+      "rating": 1577.0
     },
     {
       "team": "DAL",
@@ -84,11 +128,7 @@
     },
     {
       "team": "MIN",
-      "rating": 1547.9
-    },
-    {
-      "team": "TBL",
-      "rating": 1543.6
+      "rating": 1552.1
     },
     {
       "team": "VGK",
@@ -99,20 +139,24 @@
       "rating": 1536.5
     },
     {
+      "team": "TBL",
+      "rating": 1536.4
+    },
+    {
       "team": "WSH",
       "rating": 1529.3
     },
     {
       "team": "BOS",
-      "rating": 1524.1
+      "rating": 1519.0
+    },
+    {
+      "team": "MTL",
+      "rating": 1516.3
     },
     {
       "team": "STL",
       "rating": 1515.3
-    },
-    {
-      "team": "MTL",
-      "rating": 1510.5
     },
     {
       "team": "BUF",
@@ -124,7 +168,7 @@
     },
     {
       "team": "CBJ",
-      "rating": 1500.4
+      "rating": 1494.6
     },
     {
       "team": "NSH",
@@ -132,7 +176,7 @@
     },
     {
       "team": "WPG",
-      "rating": 1486.8
+      "rating": 1482.6
     },
     {
       "team": "NYR",
@@ -152,7 +196,7 @@
     },
     {
       "team": "PIT",
-      "rating": 1460.5
+      "rating": 1467.7
     },
     {
       "team": "PHI",

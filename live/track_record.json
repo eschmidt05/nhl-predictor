@@ -8,25 +8,25 @@
         "k=11;home_adv=25;carry_over=0.800"
       ],
       "since": "2026-12-10",
-      "predictions": 19,
-      "graded": 16,
-      "pending": 3,
+      "predictions": 24,
+      "graded": 19,
+      "pending": 5,
       "outside_headline": 0,
       "missed": 13,
       "result": {
         "first_season": 20262027,
         "last_season": 20262027,
-        "games": 16,
+        "games": 19,
         "unpredicted": 508,
         "model": {
-          "accuracy": 0.5625,
-          "log_loss": 0.6970043807544852,
-          "brier": 0.25127324268956247
+          "accuracy": 0.631578947368421,
+          "log_loss": 0.693819804800673,
+          "brier": 0.24978467445205263
         },
         "baseline": {
-          "accuracy": 0.375,
-          "log_loss": 0.7164792857017308,
-          "brier": 0.2616392414705175,
+          "accuracy": 0.3684210526315789,
+          "log_loss": 0.7175373199441579,
+          "brier": 0.2621671213485186,
           "p_home": 0.5401188707280832,
           "from_games": 13460
         }
@@ -34,6 +34,39 @@
     }
   },
   "recent": [
+    {
+      "game_id": 2026020530,
+      "game_date": "2026-12-13",
+      "home_team": "STL",
+      "away_team": "TBL",
+      "p_home": 0.499316,
+      "home_score": 2,
+      "away_score": 7,
+      "home_win": 0,
+      "in_headline": true
+    },
+    {
+      "game_id": 2026020529,
+      "game_date": "2026-12-13",
+      "home_team": "TOR",
+      "away_team": "ANA",
+      "p_home": 0.48734,
+      "home_score": 3,
+      "away_score": 4,
+      "home_win": 0,
+      "in_headline": true
+    },
+    {
+      "game_id": 2026020528,
+      "game_date": "2026-12-13",
+      "home_team": "NYR",
+      "away_team": "CBJ",
+      "p_home": 0.51141,
+      "home_score": 2,
+      "away_score": 1,
+      "home_win": 1,
+      "in_headline": true
+    },
     {
       "game_id": 2026020527,
       "game_date": "2026-12-13",
@@ -165,39 +198,6 @@
       "away_score": 2,
       "home_win": 0,
       "in_headline": true
-    },
-    {
-      "game_id": 2026020515,
-      "game_date": "2026-12-12",
-      "home_team": "CBJ",
-      "away_team": "MTL",
-      "p_home": 0.52135,
-      "home_score": 2,
-      "away_score": 5,
-      "home_win": 0,
-      "in_headline": true
-    },
-    {
-      "game_id": 2026020514,
-      "game_date": "2026-12-12",
-      "home_team": "BOS",
-      "away_team": "NJD",
-      "p_home": 0.46739,
-      "home_score": 3,
-      "away_score": 5,
-      "home_win": 0,
-      "in_headline": true
-    },
-    {
-      "game_id": 2026020513,
-      "game_date": "2026-12-11",
-      "home_team": "SJS",
-      "away_team": "LAK",
-      "p_home": 0.488707,
-      "home_score": 5,
-      "away_score": 2,
-      "home_win": 1,
-      "in_headline": true
     }
   ],
   "ratings": [
@@ -230,12 +230,12 @@
       "rating": 1551.2
     },
     {
-      "team": "FLA",
-      "rating": 1540.9
+      "team": "TBL",
+      "rating": 1541.9
     },
     {
-      "team": "TBL",
-      "rating": 1536.4
+      "team": "FLA",
+      "rating": 1540.9
     },
     {
       "team": "WSH",
@@ -258,12 +258,12 @@
       "rating": 1515.1
     },
     {
-      "team": "STL",
-      "rating": 1510.9
-    },
-    {
       "team": "UTA",
       "rating": 1506.7
+    },
+    {
+      "team": "STL",
+      "rating": 1505.4
     },
     {
       "team": "NSH",
@@ -271,23 +271,23 @@
     },
     {
       "team": "CBJ",
-      "rating": 1494.6
+      "rating": 1489.3
+    },
+    {
+      "team": "NYR",
+      "rating": 1482.9
     },
     {
       "team": "WPG",
       "rating": 1482.6
     },
     {
-      "team": "NYR",
-      "rating": 1477.6
+      "team": "ANA",
+      "rating": 1475.3
     },
     {
       "team": "NYI",
       "rating": 1474.3
-    },
-    {
-      "team": "ANA",
-      "rating": 1470.0
     },
     {
       "team": "PIT",
@@ -314,12 +314,12 @@
       "rating": 1446.3
     },
     {
-      "team": "TOR",
-      "rating": 1436.2
-    },
-    {
       "team": "DET",
       "rating": 1433.2
+    },
+    {
+      "team": "TOR",
+      "rating": 1430.8
     },
     {
       "team": "CHI",

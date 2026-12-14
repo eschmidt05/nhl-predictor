@@ -9,24 +9,24 @@
       ],
       "since": "2026-12-10",
       "predictions": 19,
-      "graded": 15,
-      "pending": 4,
+      "graded": 16,
+      "pending": 3,
       "outside_headline": 0,
       "missed": 13,
       "result": {
         "first_season": 20262027,
         "last_season": 20262027,
-        "games": 15,
+        "games": 16,
         "unpredicted": 508,
         "model": {
-          "accuracy": 0.5333333333333333,
-          "log_loss": 0.7199798206082947,
-          "brier": 0.2621449049806
+          "accuracy": 0.5625,
+          "log_loss": 0.6970043807544852,
+          "brier": 0.25127324268956247
         },
         "baseline": {
-          "accuracy": 0.3333333333333333,
-          "log_loss": 0.7231801692371026,
-          "brier": 0.26498248069785774,
+          "accuracy": 0.375,
+          "log_loss": 0.7164792857017308,
+          "brier": 0.2616392414705175,
           "p_home": 0.5401188707280832,
           "from_games": 13460
         }
@@ -34,6 +34,17 @@
     }
   },
   "recent": [
+    {
+      "game_id": 2026020527,
+      "game_date": "2026-12-13",
+      "home_team": "CAR",
+      "away_team": "BOS",
+      "p_home": 0.703018,
+      "home_score": 4,
+      "away_score": 1,
+      "home_win": 1,
+      "in_headline": true
+    },
     {
       "game_id": 2026020526,
       "game_date": "2026-12-12",
@@ -187,23 +198,12 @@
       "away_score": 2,
       "home_win": 1,
       "in_headline": true
-    },
-    {
-      "game_id": 2026020509,
-      "game_date": "2026-12-10",
-      "home_team": "SEA",
-      "away_team": "WSH",
-      "p_home": 0.438523,
-      "home_score": 3,
-      "away_score": 6,
-      "home_win": 0,
-      "in_headline": true
     }
   ],
   "ratings": [
     {
       "team": "CAR",
-      "rating": 1643.7
+      "rating": 1646.9
     },
     {
       "team": "COL",
@@ -246,12 +246,12 @@
       "rating": 1531.0
     },
     {
-      "team": "BOS",
-      "rating": 1519.0
-    },
-    {
       "team": "MTL",
       "rating": 1516.3
+    },
+    {
+      "team": "BOS",
+      "rating": 1515.7
     },
     {
       "team": "BUF",

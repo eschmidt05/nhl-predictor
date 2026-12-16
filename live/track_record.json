@@ -8,25 +8,25 @@
         "k=11;home_adv=25;carry_over=0.800"
       ],
       "since": "2026-12-10",
-      "predictions": 35,
-      "graded": 33,
-      "pending": 2,
+      "predictions": 39,
+      "graded": 35,
+      "pending": 4,
       "outside_headline": 0,
       "missed": 13,
       "result": {
         "first_season": 20262027,
         "last_season": 20262027,
-        "games": 33,
+        "games": 35,
         "unpredicted": 508,
         "model": {
-          "accuracy": 0.5151515151515151,
-          "log_loss": 0.7090679668365627,
-          "brier": 0.2577709927770908
+          "accuracy": 0.4857142857142857,
+          "log_loss": 0.718899821372577,
+          "brier": 0.2626418140909142
         },
         "baseline": {
-          "accuracy": 0.45454545454545453,
-          "log_loss": 0.7036866898614752,
-          "brier": 0.2552566938546861,
+          "accuracy": 0.42857142857142855,
+          "log_loss": 0.7078638640133952,
+          "brier": 0.2573407910353658,
           "p_home": 0.5401188707280832,
           "from_games": 13460
         }
@@ -34,6 +34,28 @@
     }
   },
   "recent": [
+    {
+      "game_id": 2026020546,
+      "game_date": "2026-12-15",
+      "home_team": "DAL",
+      "away_team": "WSH",
+      "p_home": 0.579627,
+      "home_score": 1,
+      "away_score": 3,
+      "home_win": 0,
+      "in_headline": true
+    },
+    {
+      "game_id": 2026020545,
+      "game_date": "2026-12-15",
+      "home_team": "UTA",
+      "away_team": "NYI",
+      "p_home": 0.591653,
+      "home_score": 2,
+      "away_score": 3,
+      "home_win": 0,
+      "in_headline": true
+    },
     {
       "game_id": 2026020544,
       "game_date": "2026-12-15",
@@ -176,28 +198,6 @@
       "away_score": 3,
       "home_win": 1,
       "in_headline": true
-    },
-    {
-      "game_id": 2026020531,
-      "game_date": "2026-12-14",
-      "home_team": "OTT",
-      "away_team": "BUF",
-      "p_home": 0.587129,
-      "home_score": 3,
-      "away_score": 4,
-      "home_win": 0,
-      "in_headline": true
-    },
-    {
-      "game_id": 2026020530,
-      "game_date": "2026-12-13",
-      "home_team": "STL",
-      "away_team": "TBL",
-      "p_home": 0.499316,
-      "home_score": 2,
-      "away_score": 7,
-      "home_win": 0,
-      "in_headline": true
     }
   ],
   "ratings": [
@@ -215,7 +215,7 @@
     },
     {
       "team": "DAL",
-      "rating": 1566.9
+      "rating": 1560.5
     },
     {
       "team": "MIN",
@@ -231,7 +231,7 @@
     },
     {
       "team": "WSH",
-      "rating": 1536.1
+      "rating": 1542.4
     },
     {
       "team": "TBL",
@@ -259,7 +259,7 @@
     },
     {
       "team": "UTA",
-      "rating": 1513.8
+      "rating": 1507.2
     },
     {
       "team": "STL",
@@ -282,12 +282,12 @@
       "rating": 1485.8
     },
     {
-      "team": "ANA",
-      "rating": 1475.3
+      "team": "NYI",
+      "rating": 1480.8
     },
     {
-      "team": "NYI",
-      "rating": 1474.3
+      "team": "ANA",
+      "rating": 1475.3
     },
     {
       "team": "PIT",

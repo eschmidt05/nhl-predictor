@@ -9,9 +9,9 @@
       ],
       "since": "2026-12-10",
       "predictions": 55,
-      "graded": 47,
-      "pending": 8,
-      "outside_headline": 0,
+      "graded": 48,
+      "pending": 7,
+      "outside_headline": 1,
       "missed": 13,
       "result": {
         "first_season": 20262027,
@@ -34,6 +34,17 @@
     }
   },
   "recent": [
+    {
+      "game_id": 2026020560,
+      "game_date": "2026-12-18",
+      "home_team": "OTT",
+      "away_team": "CHI",
+      "p_home": 0.689939,
+      "home_score": 1,
+      "away_score": 5,
+      "home_win": 0,
+      "in_headline": false
+    },
     {
       "game_id": 2026020558,
       "game_date": "2026-12-17",
@@ -187,17 +198,6 @@
       "away_score": 3,
       "home_win": 0,
       "in_headline": true
-    },
-    {
-      "game_id": 2026020544,
-      "game_date": "2026-12-15",
-      "home_team": "MIN",
-      "away_team": "TOR",
-      "p_home": 0.698893,
-      "home_score": 3,
-      "away_score": 2,
-      "home_win": 1,
-      "in_headline": true
     }
   ],
   "ratings": [
@@ -226,12 +226,12 @@
       "rating": 1555.3
     },
     {
-      "team": "OTT",
-      "rating": 1544.8
-    },
-    {
       "team": "TBL",
       "rating": 1539.4
+    },
+    {
+      "team": "OTT",
+      "rating": 1537.2
     },
     {
       "team": "WSH",
@@ -323,7 +323,7 @@
     },
     {
       "team": "CHI",
-      "rating": 1405.8
+      "rating": 1413.4
     },
     {
       "team": "VAN",

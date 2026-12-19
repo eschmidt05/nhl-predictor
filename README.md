@@ -2,7 +2,7 @@
 
 **Pre-game win probabilities for every NHL game, tested honestly against simple baselines.**
 
-An Elo rating model, built from every game since 2015-16, picks the winner **57.4%** of the time on three seasons it never saw while being tuned. Always picking the home team gets 54.2%. Single-game hockey is close to a coin flip, and good models top out around 60-62%, so the goal is careful evaluation more than big numbers. Next up: team-form features, stronger models, and live predictions through the 2026-27 season.
+An Elo rating model, built from every game since 2015-16, picks the winner **57.4%** of the time on three seasons it never saw while being tuned. Always picking the home team gets 54.2%. Single-game hockey is close to a coin flip, and good models top out around 60-62%, so the goal is careful evaluation more than big numbers. Since December 10, 2026 the same model has also been predicting every game **live**, with each prediction committed to this repository before puck drop. Next up: team-form features and stronger models.
 
 ## Results
 
@@ -14,6 +14,17 @@ An Elo rating model, built from every game since 2015-16, picks the winner **57.
 | | | Always home | 54.2% | 0.6897 | 0.2483 |
 
 Lower is better for log loss and Brier; a coin flip scores 0.6931 and 0.25. Elo's settings were chosen on the validation seasons and then frozen, so the test seasons are the honest score. Elo beats the baseline on every metric in both periods. On the test seasons its probabilities are well calibrated between roughly 40% and 70%. The rarer, more lopsided predictions are noisier and lean slightly overconfident.
+
+## Live predictions
+
+A backtest can be quietly tuned after the fact. A live record can't. A scheduled GitHub Actions job predicts each day's games and commits them to [`live/predictions.csv`](live/predictions.csv) before they start. The commit history is the timestamp, and each row stores the model settings that made it. Rows are only ever appended. A prediction is never revised once stored, even if newer results would change it. Graded results are rebuilt on every run in [`live/track_record.json`](live/track_record.json).
+
+| Since | Games graded | Model | Accuracy | Log loss | Brier |
+|---|---|---|---|---|---|
+| 2026-12-10 | 54 | Elo | 51.9% | 0.7026 | 0.2547 |
+| | | Always home | 50.0% | 0.6964 | 0.2516 |
+
+*Snapshot as of 2026-12-19.* 54 games is far too few to judge. The standard error on accuracy is about ±7 points, and the backtest of this season's first 441 games gave 56.2%. The numbers are reported as they come, good or bad. The job missed 13 games in its first two days, before its schedule settled. They can't be filled in afterwards, so they are counted as missed.
 
 ## How it's evaluated
 
@@ -43,6 +54,7 @@ pytest                             # run the tests (no network needed)
 | `python -m nhlpred.ingest --current` | Refresh only the season in progress |
 | `python -m nhlpred.report` | Per-season data checks and the home-team baseline |
 | `python -m nhlpred.tune_elo` | Re-run the grid search that chose Elo's settings |
+| `python -m nhlpred.daily --dry-run` | Show today's predictions without storing anything (only the scheduled job writes the live log) |
 
 ## How it works
 
@@ -52,16 +64,21 @@ NHL web API ──> nhl_api.py ──> games.py ──> db.py (SQLite) ──> e
 ```
 
 ```
-nhlpred/nhl_api.py    HTTP client: retries, timeouts, polite delay, disk cache for finished weeks
-nhlpred/games.py      walks a season week by week, turns raw JSON into Game records
-nhlpred/db.py         SQLite schema, upserts, the completed_games view used for results
-nhlpred/ingest.py     command line entry point for pulling seasons
-nhlpred/report.py     per-season data checks and the home-team baseline
-nhlpred/elo.py        Elo ratings: a pre-game probability for every game, then an update
-nhlpred/evaluate.py   accuracy, log loss, Brier and calibration for any model's predictions
-nhlpred/tune_elo.py   grid search for Elo's settings on the validation seasons
-tests/                unit tests with recorded API responses and fake clients
-docs/                 design notes and data quirks
+nhlpred/nhl_api.py       HTTP client: retries, timeouts, polite delay, disk cache for finished weeks
+nhlpred/games.py         walks a season week by week, turns raw JSON into Game records
+nhlpred/db.py            SQLite schema, upserts, the completed_games view used for results
+nhlpred/ingest.py        command line entry point for pulling seasons
+nhlpred/report.py        per-season data checks and the home-team baseline
+nhlpred/elo.py           Elo ratings: a pre-game probability for every game, then an update
+nhlpred/evaluate.py      accuracy, log loss, Brier and calibration for any model's predictions
+nhlpred/tune_elo.py      grid search for Elo's settings on the validation seasons
+nhlpred/clock.py         UTC timestamps, and "today" as the league's Eastern date
+nhlpred/predictions.py   the append-only live log: one prediction per game, never after puck drop
+nhlpred/daily.py         the daily job: refresh results, predict today's games, grade the live record
+.github/workflows/       tests on every push; the daily job three times a day
+live/                    the live predictions and track record, written only by the daily job
+tests/                   unit tests with recorded API responses and fake clients
+docs/                    design notes and data quirks
 ```
 
 ## Data
@@ -76,5 +93,5 @@ This project is not affiliated with or endorsed by the NHL or any team.
 - [x] Elo rating baseline: updated strictly in date order, tuned on validation, scored once on test
 - [ ] Rolling team features: goal differential, shots, rest days, back-to-backs
 - [ ] Logistic regression → LightGBM with time-based validation
-- [ ] Daily job: predict today's games before puck drop, grade yesterday's
+- [x] Daily job: predict today's games before puck drop, grade yesterday's (live since 2026-12-10)
 - [ ] API + React front end, deployed

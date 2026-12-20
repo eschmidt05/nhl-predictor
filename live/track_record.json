@@ -8,25 +8,25 @@
         "k=11;home_adv=25;carry_over=0.800"
       ],
       "since": "2026-12-10",
-      "predictions": 64,
-      "graded": 58,
-      "pending": 6,
+      "predictions": 72,
+      "graded": 64,
+      "pending": 8,
       "outside_headline": 1,
       "missed": 13,
       "result": {
         "first_season": 20262027,
         "last_season": 20262027,
-        "games": 57,
+        "games": 63,
         "unpredicted": 508,
         "model": {
-          "accuracy": 0.543859649122807,
-          "log_loss": 0.6906350495312603,
-          "brier": 0.24883866581419292
+          "accuracy": 0.5396825396825397,
+          "log_loss": 0.6897194660943462,
+          "brier": 0.24840809077015868
         },
         "baseline": {
-          "accuracy": 0.5263157894736842,
-          "log_loss": 0.6921444981259062,
-          "brier": 0.24949800427649257,
+          "accuracy": 0.5079365079365079,
+          "log_loss": 0.6951002763269725,
+          "brier": 0.2509727163166226,
           "p_home": 0.5401188707280832,
           "from_games": 13460
         }
@@ -34,6 +34,72 @@
     }
   },
   "recent": [
+    {
+      "game_id": 2026020575,
+      "game_date": "2026-12-19",
+      "home_team": "VAN",
+      "away_team": "SJS",
+      "p_home": 0.382795,
+      "home_score": 1,
+      "away_score": 2,
+      "home_win": 0,
+      "in_headline": true
+    },
+    {
+      "game_id": 2026020574,
+      "game_date": "2026-12-19",
+      "home_team": "WPG",
+      "away_team": "DAL",
+      "p_home": 0.440681,
+      "home_score": 4,
+      "away_score": 2,
+      "home_win": 1,
+      "in_headline": true
+    },
+    {
+      "game_id": 2026020573,
+      "game_date": "2026-12-19",
+      "home_team": "MIN",
+      "away_team": "MTL",
+      "p_home": 0.595709,
+      "home_score": 3,
+      "away_score": 4,
+      "home_win": 0,
+      "in_headline": true
+    },
+    {
+      "game_id": 2026020572,
+      "game_date": "2026-12-19",
+      "home_team": "CBJ",
+      "away_team": "LAK",
+      "p_home": 0.577692,
+      "home_score": 6,
+      "away_score": 5,
+      "home_win": 1,
+      "in_headline": true
+    },
+    {
+      "game_id": 2026020571,
+      "game_date": "2026-12-19",
+      "home_team": "WSH",
+      "away_team": "STL",
+      "p_home": 0.577878,
+      "home_score": 2,
+      "away_score": 5,
+      "home_win": 0,
+      "in_headline": true
+    },
+    {
+      "game_id": 2026020570,
+      "game_date": "2026-12-19",
+      "home_team": "TOR",
+      "away_team": "TBL",
+      "p_home": 0.373336,
+      "home_score": 1,
+      "away_score": 5,
+      "home_win": 0,
+      "in_headline": true
+    },
     {
       "game_id": 2026020569,
       "game_date": "2026-12-19",
@@ -132,72 +198,6 @@
       "away_score": 5,
       "home_win": 0,
       "in_headline": true
-    },
-    {
-      "game_id": 2026020560,
-      "game_date": "2026-12-18",
-      "home_team": "OTT",
-      "away_team": "CHI",
-      "p_home": 0.689939,
-      "home_score": 1,
-      "away_score": 5,
-      "home_win": 0,
-      "in_headline": false
-    },
-    {
-      "game_id": 2026020559,
-      "game_date": "2026-12-18",
-      "home_team": "BUF",
-      "away_team": "MTL",
-      "p_home": 0.541003,
-      "home_score": 4,
-      "away_score": 3,
-      "home_win": 1,
-      "in_headline": true
-    },
-    {
-      "game_id": 2026020558,
-      "game_date": "2026-12-17",
-      "home_team": "UTA",
-      "away_team": "CAR",
-      "p_home": 0.336178,
-      "home_score": 1,
-      "away_score": 0,
-      "home_win": 1,
-      "in_headline": true
-    },
-    {
-      "game_id": 2026020557,
-      "game_date": "2026-12-17",
-      "home_team": "EDM",
-      "away_team": "DAL",
-      "p_home": 0.525164,
-      "home_score": 5,
-      "away_score": 1,
-      "home_win": 1,
-      "in_headline": true
-    },
-    {
-      "game_id": 2026020556,
-      "game_date": "2026-12-17",
-      "home_team": "CBJ",
-      "away_team": "SEA",
-      "p_home": 0.58232,
-      "home_score": 4,
-      "away_score": 3,
-      "home_win": 1,
-      "in_headline": true
-    },
-    {
-      "game_id": 2026020555,
-      "game_date": "2026-12-17",
-      "home_team": "WSH",
-      "away_team": "DET",
-      "p_home": 0.677182,
-      "home_score": 1,
-      "away_score": 4,
-      "home_win": 0,
-      "in_headline": true
     }
   ],
   "ratings": [
@@ -219,23 +219,19 @@
     },
     {
       "team": "MIN",
-      "rating": 1559.3
+      "rating": 1552.8
     },
     {
       "team": "DAL",
-      "rating": 1555.3
+      "rating": 1549.1
     },
     {
       "team": "TBL",
-      "rating": 1539.4
+      "rating": 1543.5
     },
     {
       "team": "OTT",
       "rating": 1537.2
-    },
-    {
-      "team": "WSH",
-      "rating": 1535.0
     },
     {
       "team": "FLA",
@@ -246,12 +242,20 @@
       "rating": 1530.6
     },
     {
+      "team": "WSH",
+      "rating": 1528.6
+    },
+    {
+      "team": "MTL",
+      "rating": 1523.5
+    },
+    {
       "team": "VGK",
       "rating": 1517.2
     },
     {
-      "team": "MTL",
-      "rating": 1517.0
+      "team": "STL",
+      "rating": 1511.8
     },
     {
       "team": "BOS",
@@ -262,20 +266,16 @@
       "rating": 1510.1
     },
     {
-      "team": "STL",
-      "rating": 1505.4
+      "team": "CBJ",
+      "rating": 1495.0
+    },
+    {
+      "team": "WPG",
+      "rating": 1495.0
     },
     {
       "team": "NSH",
       "rating": 1494.1
-    },
-    {
-      "team": "CBJ",
-      "rating": 1490.4
-    },
-    {
-      "team": "WPG",
-      "rating": 1488.8
     },
     {
       "team": "NYI",
@@ -298,12 +298,12 @@
       "rating": 1472.5
     },
     {
-      "team": "LAK",
-      "rating": 1460.9
+      "team": "SJS",
+      "rating": 1461.4
     },
     {
-      "team": "SJS",
-      "rating": 1457.2
+      "team": "LAK",
+      "rating": 1456.3
     },
     {
       "team": "SEA",
@@ -319,7 +319,7 @@
     },
     {
       "team": "TOR",
-      "rating": 1424.5
+      "rating": 1420.3
     },
     {
       "team": "CHI",
@@ -327,7 +327,7 @@
     },
     {
       "team": "VAN",
-      "rating": 1349.2
+      "rating": 1345.0
     }
   ]
 }

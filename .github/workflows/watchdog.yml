@@ -1,0 +1,35 @@
+name: missed-run watchdog
+
+# Fails, on purpose, if any game scheduled yesterday has no live prediction.
+# A failed scheduled workflow is what makes GitHub send you an email.
+#
+# This is a separate workflow from daily.yml so that it still runs when the daily
+# workflow did not: skipped by GitHub, started too late, or broken. It only reads.
+
+on:
+  schedule:
+    # 08:07 UTC is 3:07 am EST / 4:07 am EDT. Yesterday's last game started hours ago,
+    # and today's first daily run (09:17 UTC) has not happened yet.
+    - cron: "7 8 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read             # it never commits
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+          cache: pip
+
+      - run: pip install -r requirements.txt
+
+      # List the same models as daily.yml. A model is only checked from its first
+      # stored prediction onward, so a model that has not started yet raises no alarm.
+      - run: python -m nhlpred.watchdog --models elo

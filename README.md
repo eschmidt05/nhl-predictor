@@ -75,7 +75,8 @@ nhlpred/tune_elo.py      grid search for Elo's settings on the validation season
 nhlpred/clock.py         UTC timestamps, and "today" as the league's Eastern date
 nhlpred/predictions.py   the append-only live log: one prediction per game, never after puck drop
 nhlpred/daily.py         the daily job: refresh results, predict today's games, grade the live record
-.github/workflows/       tests on every push; the daily job three times a day
+nhlpred/watchdog.py      morning check that fails, and so emails, if any game yesterday went unpredicted
+.github/workflows/       tests on every push; the daily job seven times a day; the watchdog each morning
 live/                    the live predictions and track record, written only by the daily job
 tests/                   unit tests with recorded API responses and fake clients
 docs/                    design notes and data quirks

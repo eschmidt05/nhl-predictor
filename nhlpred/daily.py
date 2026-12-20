@@ -9,7 +9,9 @@ What one run does:
     2. Rebuilds the ratings from every finished game. It takes well under a second, so
        nothing is saved between runs and there is no saved state to go stale.
     3. Predicts each of today's games (Eastern date) that starts at least 10 minutes from
-       now. A game that has started is skipped and reported, never predicted.
+       now. A game that has started is skipped and reported, never predicted. A game is
+       also held while either team's game from the day before has no final score, so
+       a back-to-back is never predicted from ratings missing last night's result.
     4. Appends the new predictions to the log. A game that already has a prediction from
        a model is left alone, so the job can run several times a day.
     5. Grades stored predictions against finished games and writes the running record.
@@ -83,11 +85,37 @@ def todays_games(conn: sqlite3.Connection, game_date: str) -> list[sqlite3.Row]:
     ).fetchall()
 
 
-def reason_to_skip(game, now: datetime) -> str | None:
+def teams_waiting_on_yesterday(conn: sqlite3.Connection, game_date: str) -> set[str]:
+    """Teams whose game on the previous Eastern date is scheduled but has no final score yet.
+
+    A team on a back-to-back must not be predicted before last night's result is in.
+    The first stored prediction stands for good, so one made from stale ratings would
+    be locked into the live record. A delayed run at 1 am Eastern can easily land while
+    a West Coast game is still in its third period.
+
+    Only yesterday counts. A game still not final a day later is a data problem, and
+    holding that team's games until it clears could cost every one of them for the rest
+    of the season. Postponed and cancelled games never get a score, so they are left out.
+    """
+    yesterday = (date.fromisoformat(game_date) - timedelta(days=1)).isoformat()
+    rows = conn.execute(
+        """
+        SELECT home_team, away_team FROM games
+        WHERE game_date = ? AND schedule_state = 'OK'
+          AND game_id NOT IN (SELECT game_id FROM completed_games)
+        """,
+        (yesterday,),
+    ).fetchall()
+    return {team for row in rows for team in (row["home_team"], row["away_team"])}
+
+
+def reason_to_skip(game, now: datetime, waiting: set[str] = frozenset()) -> str | None:
     """Why a game must not be predicted now, or None if it may be.
 
     The clock is the rule: a game is predicted only while its start is still ahead.
     The league's own state is a second check, in case a start time was moved.
+    `waiting` holds teams whose previous game is not final yet. Their games are held,
+    not lost: a later run predicts them once that result is in.
     """
     if game["start_time_utc"] is None:
         return "no start time"
@@ -99,14 +127,19 @@ def reason_to_skip(game, now: datetime) -> str | None:
         return f"schedule state is {game['schedule_state']}"
     if game["game_state"] not in ("FUT", "PRE"):
         return f"game state is {game['game_state']}"
+    for team in (game["home_team"], game["away_team"]):
+        if team in waiting:
+            return f"waiting for {team}'s previous game to finish"
     return None
 
 
-def split_by_start(games: list, now: datetime) -> tuple[list, list[tuple]]:
+def split_by_start(
+    games: list, now: datetime, waiting: set[str] = frozenset(),
+) -> tuple[list, list[tuple]]:
     """(games that may be predicted, [(game, reason)] for the ones that may not)."""
     upcoming, skipped = [], []
     for game in games:
-        reason = reason_to_skip(game, now)
+        reason = reason_to_skip(game, now, waiting)
         if reason is None:
             upcoming.append(game)
         else:
@@ -264,7 +297,8 @@ def run(
     # Read the clock again, after the refresh: this is the moment the predictions are made.
     now = clock()
     game_date = eastern_date(now).isoformat()
-    upcoming, skipped = split_by_start(todays_games(conn, game_date), now)
+    waiting = teams_waiting_on_yesterday(conn, game_date)
+    upcoming, skipped = split_by_start(todays_games(conn, game_date), now, waiting)
 
     new_rows = []
     for model in models:

@@ -107,6 +107,54 @@ def test_a_postponed_game_is_not_predicted(conn, paths):
     assert summary["skipped"][0][1] == "schedule state is PPD"
 
 
+def sunday(state="LIVE", score=None, schedule_state="OK", day=15):
+    """Toronto at Edmonton the night before Nov 16 (or `day`), 10 pm Eastern."""
+    start = f"2026-11-{day + 1}T03:00:00Z"
+    return {date(2026, 11, day): [raw_game(2026020090, THIS_SEASON, start, "EDM", "TOR", state,
+                                           score, schedule_state=schedule_state)]}
+
+
+def test_a_back_to_back_waits_for_last_nights_result(conn, paths):
+    # 1 am Eastern: Toronto's game in Edmonton is still going. Predicting TOR v MTL now
+    # would lock in a prediction made without that result.
+    calendar = {**last_season(), **sunday("LIVE"), **nov_16()}
+    summary = run_job(conn, paths, calendar, fixed_clock(2026, 11, 16, 6))
+
+    assert [row["game_id"] for row in read_predictions(paths[0])] == [VAN_SEA]
+    assert [(game["game_id"], reason) for game, reason in summary["skipped"]] == [
+        (TOR_MTL, "waiting for TOR's previous game to finish"),
+    ]
+
+
+def test_a_held_game_is_predicted_once_last_nights_game_is_final(conn, paths):
+    run_job(conn, paths, {**last_season(), **sunday("LIVE"), **nov_16()}, fixed_clock(2026, 11, 16, 6))
+
+    # 9 am Eastern: Edmonton won 5-0, and the next run picks up TOR v MTL with that loss in it.
+    calendar = {**last_season(), **sunday("OFF", (5, 0)), **nov_16()}
+    summary = run_job(conn, paths, calendar, MORNING)
+
+    assert [row["game_id"] for row in summary["written"]] == [TOR_MTL]
+    assert summary["skipped"] == []
+    assert summary["written"][0]["p_home"] < P_EVEN
+
+
+def test_a_postponed_game_last_night_does_not_hold_anything(conn, paths):
+    # A postponed game never gets a score, so waiting on it would wait forever.
+    calendar = {**last_season(), **sunday("FUT", schedule_state="PPD"), **nov_16()}
+    run_job(conn, paths, calendar, MORNING)
+
+    assert [row["game_id"] for row in read_predictions(paths[0])] == [TOR_MTL, VAN_SEA]
+
+
+def test_only_yesterdays_game_can_hold_a_prediction(conn, paths):
+    # A game from two days ago still listed as live is stale data. Holding Toronto until
+    # it clears could miss every Toronto game from now on, so it is not waited for.
+    calendar = {**last_season(), **sunday("LIVE", day=14), **nov_16()}
+    run_job(conn, paths, calendar, MORNING)
+
+    assert [row["game_id"] for row in read_predictions(paths[0])] == [TOR_MTL, VAN_SEA]
+
+
 def test_today_means_the_eastern_date_not_the_utc_date(conn, paths):
     # 02:30 UTC on Nov 17 is 9:30 pm Eastern on Nov 16. Tonight's late game is still
     # "today"; the game listed under Nov 17 is tomorrow and must wait for its own day.
@@ -147,18 +195,16 @@ def test_running_twice_does_not_duplicate_predictions(conn, paths):
 
 
 def test_a_stored_prediction_is_not_revised_when_new_results_would_change_it(conn, paths):
-    # Morning: Toronto's game from the night before is still listed as live, so it has
-    # taught the ratings nothing and Toronto is rated 1500.
-    sunday_live = {date(2026, 11, 15): [
-        raw_game(2026020090, THIS_SEASON, "2026-11-16T00:00:00Z", "BOS", "TOR", "LIVE")]}
-    run_job(conn, paths, {**last_season(), **sunday_live, **nov_16()}, MORNING)
+    # Morning: the schedule does not list Toronto's game from two days earlier yet, so
+    # it has taught the ratings nothing and Toronto is rated 1500.
+    run_job(conn, paths, {**last_season(), **nov_16()}, MORNING)
     before = paths[0].read_bytes()
 
-    # Afternoon: that game is now final and Toronto lost, so a fresh prediction for
-    # TOR v MTL would be lower. The stored one must stand exactly as written.
-    sunday_final = {date(2026, 11, 15): [
-        raw_game(2026020090, THIS_SEASON, "2026-11-16T00:00:00Z", "BOS", "TOR", "OFF", (5, 0))]}
-    summary = run_job(conn, paths, {**last_season(), **sunday_final, **nov_16()},
+    # Afternoon: that game now appears, final, and Toronto lost, so a fresh prediction
+    # for TOR v MTL would be lower. The stored one must stand exactly as written.
+    saturday_final = {date(2026, 11, 14): [
+        raw_game(2026020090, THIS_SEASON, "2026-11-15T00:00:00Z", "BOS", "TOR", "OFF", (5, 0))]}
+    summary = run_job(conn, paths, {**last_season(), **saturday_final, **nov_16()},
                       fixed_clock(2026, 11, 16, 20))
 
     fresh = next(row for row in summary["new_rows"] if row["game_id"] == TOR_MTL)

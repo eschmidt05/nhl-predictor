@@ -12,7 +12,7 @@
       "graded": 64,
       "pending": 8,
       "outside_headline": 1,
-      "missed": 13,
+      "missed": 14,
       "result": {
         "first_season": 20262027,
         "last_season": 20262027,
@@ -231,7 +231,7 @@
     },
     {
       "team": "OTT",
-      "rating": 1537.2
+      "rating": 1540.8
     },
     {
       "team": "FLA",
@@ -323,7 +323,7 @@
     },
     {
       "team": "CHI",
-      "rating": 1413.4
+      "rating": 1409.8
     },
     {
       "team": "VAN",

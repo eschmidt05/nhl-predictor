@@ -9,24 +9,24 @@
       ],
       "since": "2026-12-10",
       "predictions": 72,
-      "graded": 64,
-      "pending": 8,
+      "graded": 65,
+      "pending": 7,
       "outside_headline": 1,
       "missed": 14,
       "result": {
         "first_season": 20262027,
         "last_season": 20262027,
-        "games": 63,
+        "games": 64,
         "unpredicted": 508,
         "model": {
-          "accuracy": 0.5396825396825397,
-          "log_loss": 0.6897194660943462,
-          "brier": 0.24840809077015868
+          "accuracy": 0.53125,
+          "log_loss": 0.6927543465795369,
+          "brier": 0.24990790878326558
         },
         "baseline": {
-          "accuracy": 0.5079365079365079,
-          "log_loss": 0.6951002763269725,
-          "brier": 0.2509727163166226,
+          "accuracy": 0.5,
+          "log_loss": 0.6963766350956146,
+          "brier": 0.25160952378849694,
           "p_home": 0.5401188707280832,
           "from_games": 13460
         }
@@ -34,6 +34,17 @@
     }
   },
   "recent": [
+    {
+      "game_id": 2026020576,
+      "game_date": "2026-12-20",
+      "home_team": "BOS",
+      "away_team": "PHI",
+      "p_home": 0.586853,
+      "home_score": 1,
+      "away_score": 4,
+      "home_win": 0,
+      "in_headline": true
+    },
     {
       "game_id": 2026020575,
       "game_date": "2026-12-19",
@@ -187,17 +198,6 @@
       "away_score": 2,
       "home_win": 1,
       "in_headline": true
-    },
-    {
-      "game_id": 2026020561,
-      "game_date": "2026-12-18",
-      "home_team": "NYR",
-      "away_team": "NSH",
-      "p_home": 0.530843,
-      "home_score": 1,
-      "away_score": 5,
-      "home_win": 0,
-      "in_headline": true
     }
   ],
   "ratings": [
@@ -258,12 +258,12 @@
       "rating": 1511.8
     },
     {
-      "team": "BOS",
-      "rating": 1510.7
-    },
-    {
       "team": "UTA",
       "rating": 1510.1
+    },
+    {
+      "team": "BOS",
+      "rating": 1504.2
     },
     {
       "team": "CBJ",
@@ -282,12 +282,12 @@
       "rating": 1483.8
     },
     {
-      "team": "NYR",
-      "rating": 1478.9
+      "team": "PHI",
+      "rating": 1481.2
     },
     {
-      "team": "PHI",
-      "rating": 1474.7
+      "team": "NYR",
+      "rating": 1478.9
     },
     {
       "team": "ANA",

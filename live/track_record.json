@@ -9,24 +9,24 @@
       ],
       "since": "2026-12-10",
       "predictions": 72,
-      "graded": 65,
-      "pending": 7,
+      "graded": 67,
+      "pending": 5,
       "outside_headline": 1,
       "missed": 14,
       "result": {
         "first_season": 20262027,
         "last_season": 20262027,
-        "games": 64,
+        "games": 66,
         "unpredicted": 508,
         "model": {
-          "accuracy": 0.53125,
-          "log_loss": 0.6927543465795369,
-          "brier": 0.24990790878326558
+          "accuracy": 0.5303030303030303,
+          "log_loss": 0.6952813841431262,
+          "brier": 0.25113816618445456
         },
         "baseline": {
           "accuracy": 0.5,
           "log_loss": 0.6963766350956146,
-          "brier": 0.25160952378849694,
+          "brier": 0.2516095237884969,
           "p_home": 0.5401188707280832,
           "from_games": 13460
         }
@@ -34,6 +34,28 @@
     }
   },
   "recent": [
+    {
+      "game_id": 2026020580,
+      "game_date": "2026-12-20",
+      "home_team": "WPG",
+      "away_team": "DAL",
+      "p_home": 0.458206,
+      "home_score": 3,
+      "away_score": 5,
+      "home_win": 0,
+      "in_headline": true
+    },
+    {
+      "game_id": 2026020578,
+      "game_date": "2026-12-20",
+      "home_team": "DET",
+      "away_team": "TBL",
+      "p_home": 0.390853,
+      "home_score": 4,
+      "away_score": 1,
+      "home_win": 1,
+      "in_headline": true
+    },
     {
       "game_id": 2026020576,
       "game_date": "2026-12-20",
@@ -176,28 +198,6 @@
       "away_score": 2,
       "home_win": 1,
       "in_headline": true
-    },
-    {
-      "game_id": 2026020563,
-      "game_date": "2026-12-18",
-      "home_team": "PIT",
-      "away_team": "SEA",
-      "p_home": 0.563409,
-      "home_score": 5,
-      "away_score": 4,
-      "home_win": 1,
-      "in_headline": true
-    },
-    {
-      "game_id": 2026020562,
-      "game_date": "2026-12-18",
-      "home_team": "PHI",
-      "away_team": "DET",
-      "p_home": 0.569745,
-      "home_score": 5,
-      "away_score": 2,
-      "home_win": 1,
-      "in_headline": true
     }
   ],
   "ratings": [
@@ -218,20 +218,20 @@
       "rating": 1562.6
     },
     {
+      "team": "DAL",
+      "rating": 1554.1
+    },
+    {
       "team": "MIN",
       "rating": 1552.8
     },
     {
-      "team": "DAL",
-      "rating": 1549.1
+      "team": "OTT",
+      "rating": 1540.8
     },
     {
       "team": "TBL",
-      "rating": 1543.5
-    },
-    {
-      "team": "OTT",
-      "rating": 1540.8
+      "rating": 1536.8
     },
     {
       "team": "FLA",
@@ -270,12 +270,12 @@
       "rating": 1495.0
     },
     {
-      "team": "WPG",
-      "rating": 1495.0
-    },
-    {
       "team": "NSH",
       "rating": 1494.1
+    },
+    {
+      "team": "WPG",
+      "rating": 1490.0
     },
     {
       "team": "NYI",
@@ -306,16 +306,16 @@
       "rating": 1456.3
     },
     {
+      "team": "DET",
+      "rating": 1448.1
+    },
+    {
       "team": "SEA",
       "rating": 1443.6
     },
     {
       "team": "CGY",
       "rating": 1442.1
-    },
-    {
-      "team": "DET",
-      "rating": 1441.4
     },
     {
       "team": "TOR",

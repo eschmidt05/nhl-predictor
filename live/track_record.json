@@ -8,25 +8,25 @@
         "k=11;home_adv=25;carry_over=0.800"
       ],
       "since": "2026-12-10",
-      "predictions": 76,
-      "graded": 74,
-      "pending": 2,
+      "predictions": 87,
+      "graded": 76,
+      "pending": 11,
       "outside_headline": 1,
       "missed": 15,
       "result": {
         "first_season": 20262027,
         "last_season": 20262027,
-        "games": 73,
+        "games": 75,
         "unpredicted": 509,
         "model": {
-          "accuracy": 0.5342465753424658,
-          "log_loss": 0.6893753475398074,
-          "brier": 0.24831624685197265
+          "accuracy": 0.52,
+          "log_loss": 0.7005754745259279,
+          "brier": 0.25366048377534667
         },
         "baseline": {
-          "accuracy": 0.5068493150684932,
-          "log_loss": 0.6952751199939097,
-          "brier": 0.25105995021687916,
+          "accuracy": 0.52,
+          "log_loss": 0.6931602109986361,
+          "brier": 0.2500047689593734,
           "p_home": 0.5401188707280832,
           "from_games": 13460
         }
@@ -34,6 +34,28 @@
     }
   },
   "recent": [
+    {
+      "game_id": 2026020589,
+      "game_date": "2026-12-21",
+      "home_team": "VGK",
+      "away_team": "CAR",
+      "p_home": 0.352354,
+      "home_score": 4,
+      "away_score": 1,
+      "home_win": 1,
+      "in_headline": true
+    },
+    {
+      "game_id": 2026020588,
+      "game_date": "2026-12-21",
+      "home_team": "VAN",
+      "away_team": "UTA",
+      "p_home": 0.308621,
+      "home_score": 5,
+      "away_score": 1,
+      "home_win": 1,
+      "in_headline": true
+    },
     {
       "game_id": 2026020587,
       "game_date": "2026-12-21",
@@ -176,34 +198,12 @@
       "away_score": 4,
       "home_win": 0,
       "in_headline": true
-    },
-    {
-      "game_id": 2026020572,
-      "game_date": "2026-12-19",
-      "home_team": "CBJ",
-      "away_team": "LAK",
-      "p_home": 0.577692,
-      "home_score": 6,
-      "away_score": 5,
-      "home_win": 1,
-      "in_headline": true
-    },
-    {
-      "game_id": 2026020571,
-      "game_date": "2026-12-19",
-      "home_team": "WSH",
-      "away_team": "STL",
-      "p_home": 0.577878,
-      "home_score": 2,
-      "away_score": 5,
-      "home_win": 0,
-      "in_headline": true
     }
   ],
   "ratings": [
     {
       "team": "CAR",
-      "rating": 1648.0
+      "rating": 1640.9
     },
     {
       "team": "COL",
@@ -246,6 +246,10 @@
       "rating": 1526.7
     },
     {
+      "team": "VGK",
+      "rating": 1524.4
+    },
+    {
       "team": "MTL",
       "rating": 1523.5
     },
@@ -254,16 +258,12 @@
       "rating": 1518.0
     },
     {
-      "team": "VGK",
-      "rating": 1517.2
+      "team": "BOS",
+      "rating": 1504.2
     },
     {
       "team": "UTA",
-      "rating": 1510.1
-    },
-    {
-      "team": "BOS",
-      "rating": 1504.2
+      "rating": 1502.5
     },
     {
       "team": "NSH",
@@ -327,7 +327,7 @@
     },
     {
       "team": "VAN",
-      "rating": 1345.0
+      "rating": 1352.6
     }
   ]
 }

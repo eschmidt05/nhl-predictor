@@ -8,9 +8,9 @@
         "k=11;home_adv=25;carry_over=0.800"
       ],
       "since": "2026-12-10",
-      "predictions": 87,
+      "predictions": 98,
       "graded": 87,
-      "pending": 0,
+      "pending": 11,
       "outside_headline": 1,
       "missed": 15,
       "result": {

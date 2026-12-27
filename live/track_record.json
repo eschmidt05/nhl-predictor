@@ -9,24 +9,24 @@
       ],
       "since": "2026-12-10",
       "predictions": 98,
-      "graded": 87,
-      "pending": 11,
+      "graded": 88,
+      "pending": 10,
       "outside_headline": 1,
       "missed": 15,
       "result": {
         "first_season": 20262027,
         "last_season": 20262027,
-        "games": 86,
+        "games": 87,
         "unpredicted": 509,
         "model": {
-          "accuracy": 0.5116279069767442,
-          "log_loss": 0.7041231596325594,
-          "brier": 0.25539523281781396
+          "accuracy": 0.5172413793103449,
+          "log_loss": 0.7033214089933881,
+          "brier": 0.2549958302838276
         },
         "baseline": {
-          "accuracy": 0.5232558139534884,
-          "log_loss": 0.6926366070758722,
-          "brier": 0.24974352980114387,
+          "accuracy": 0.5287356321839081,
+          "log_loss": 0.691755336105703,
+          "brier": 0.24930384156274463,
           "p_home": 0.5401188707280832,
           "from_games": 13460
         }
@@ -34,6 +34,17 @@
     }
   },
   "recent": [
+    {
+      "game_id": 2026020601,
+      "game_date": "2026-12-26",
+      "home_team": "FLA",
+      "away_team": "TBL",
+      "p_home": 0.530269,
+      "home_score": 4,
+      "away_score": 1,
+      "home_win": 1,
+      "in_headline": true
+    },
     {
       "game_id": 2026020600,
       "game_date": "2026-12-22",
@@ -187,17 +198,6 @@
       "away_score": 4,
       "home_win": 0,
       "in_headline": true
-    },
-    {
-      "game_id": 2026020586,
-      "game_date": "2026-12-21",
-      "home_team": "FLA",
-      "away_team": "STL",
-      "p_home": 0.566022,
-      "home_score": 5,
-      "away_score": 7,
-      "home_win": 0,
-      "in_headline": true
     }
   ],
   "ratings": [
@@ -238,12 +238,12 @@
       "rating": 1532.8
     },
     {
-      "team": "TBL",
-      "rating": 1530.6
+      "team": "FLA",
+      "rating": 1531.9
     },
     {
-      "team": "FLA",
-      "rating": 1526.7
+      "team": "TBL",
+      "rating": 1525.5
     },
     {
       "team": "STL",

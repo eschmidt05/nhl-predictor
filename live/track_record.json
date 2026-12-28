@@ -9,24 +9,24 @@
       ],
       "since": "2026-12-10",
       "predictions": 112,
-      "graded": 105,
-      "pending": 7,
+      "graded": 106,
+      "pending": 6,
       "outside_headline": 1,
       "missed": 15,
       "result": {
         "first_season": 20262027,
         "last_season": 20262027,
-        "games": 104,
+        "games": 105,
         "unpredicted": 509,
         "model": {
-          "accuracy": 0.5096153846153846,
-          "log_loss": 0.6997868868444298,
-          "brier": 0.2534439669178654
+          "accuracy": 0.5142857142857142,
+          "log_loss": 0.6984229775556543,
+          "brier": 0.2527653153874476
         },
         "baseline": {
-          "accuracy": 0.5673076923076923,
-          "log_loss": 0.6855521309230911,
-          "brier": 0.24620890657510056,
+          "accuracy": 0.5714285714285714,
+          "log_loss": 0.6848894061778346,
+          "brier": 0.24587825654162734,
           "p_home": 0.5401188707280832,
           "from_games": 13460
         }
@@ -34,6 +34,17 @@
     }
   },
   "recent": [
+    {
+      "game_id": 2026020619,
+      "game_date": "2026-12-28",
+      "home_team": "MIN",
+      "away_team": "VGK",
+      "p_home": 0.573168,
+      "home_score": 4,
+      "away_score": 3,
+      "home_win": 1,
+      "in_headline": true
+    },
     {
       "game_id": 2026020618,
       "game_date": "2026-12-27",
@@ -187,17 +198,6 @@
       "away_score": 4,
       "home_win": 1,
       "in_headline": true
-    },
-    {
-      "game_id": 2026020604,
-      "game_date": "2026-12-26",
-      "home_team": "MTL",
-      "away_team": "TOR",
-      "p_home": 0.680752,
-      "home_score": 3,
-      "away_score": 2,
-      "home_win": 1,
-      "in_headline": true
     }
   ],
   "ratings": [
@@ -227,7 +227,7 @@
     },
     {
       "team": "MIN",
-      "rating": 1538.7
+      "rating": 1543.4
     },
     {
       "team": "WSH",
@@ -254,12 +254,12 @@
       "rating": 1517.6
     },
     {
-      "team": "VGK",
-      "rating": 1512.5
-    },
-    {
       "team": "BOS",
       "rating": 1510.6
+    },
+    {
+      "team": "VGK",
+      "rating": 1507.8
     },
     {
       "team": "WPG",

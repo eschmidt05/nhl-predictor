@@ -5,13 +5,16 @@ name: daily predictions
 
 on:
   schedule:
-    # Cron times are UTC and never follow daylight saving. GitHub runs scheduled
-    # workflows on a best-effort basis: in practice, runs here have started hours late
-    # or not at all (Dec 11, 2026 lost three games that way, with no failed run to show
-    # for it). So there are many chances a day, four of them before the earliest
-    # weekend matinees. Each run only predicts games that have not started, and a game
-    # is only ever predicted once, so an extra run that finds nothing new commits nothing.
+    # Cron times are UTC and never follow daylight saving. GitHub starts scheduled runs
+    # late: 3 to 10 hours late here from Dec 20 to 27, 2026. So runs are spread around the
+    # clock. A long gap, shifted by the delay, can land on the morning and miss early
+    # games, as on Dec 20 and 21. A game is only ever predicted once, before it starts,
+    # so an extra run that finds nothing new commits nothing.
     # Odd minutes on purpose: the top of the hour is when GitHub is busiest.
+    - cron: "17 1 * * *"    # 8:17 pm EST / 9:17 pm EDT, the evening before.
+    - cron: "17 3 * * *"    # 10:17 pm EST / 11:17 pm EDT, the evening before.
+    - cron: "17 5 * * *"    # 12:17 am EST / 1:17 am EDT. A team still playing last night's game is held.
+    - cron: "17 7 * * *"    # 2:17 am EST / 3:17 am EDT.
     - cron: "17 9 * * *"    # 4:17 am EST / 5:17 am EDT. Last night's games are final; nothing has started.
     - cron: "17 11 * * *"   # 6:17 am EST / 7:17 am EDT. Backup for the early run.
     - cron: "17 14 * * *"   # 9:17 am EST / 10:17 am EDT.

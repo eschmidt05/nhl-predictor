@@ -9,7 +9,7 @@ name: missed-run watchdog
 on:
   schedule:
     # 08:07 UTC is 3:07 am EST / 4:07 am EDT. Yesterday's last game started hours ago,
-    # and today's first daily run (09:17 UTC) has not happened yet.
+    # so any prediction still missing for it is missing for good.
     - cron: "7 8 * * *"
   workflow_dispatch:
 

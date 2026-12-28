@@ -2,7 +2,7 @@
 
 **Pre-game win probabilities for every NHL game, tested honestly against simple baselines.**
 
-An Elo rating model, built from every game since 2015-16, picks the winner **57.4%** of the time on three seasons it never saw while being tuned. Always picking the home team gets 54.2%. Single-game hockey is close to a coin flip, and good models top out around 60-62%, so the goal is careful evaluation more than big numbers. Since December 10, 2026 the same model has also been predicting every game **live**, with each prediction committed to this repository before puck drop. Next up: team-form features and stronger models.
+An Elo rating model, built from every game since 2015-16, picks the winner **57.4%** of the time on three seasons it never saw while being tuned. Always picking the home team gets 54.2%. Single-game hockey is close to a coin flip, and good models top out around 60-62%, so the goal is careful evaluation more than big numbers. Since December 10, 2026 the same model has also been making **live** predictions, each one committed to this repository before puck drop.
 
 ## Results
 
@@ -21,10 +21,10 @@ A backtest can be quietly tuned after the fact. A live record can't. A scheduled
 
 | Since | Games graded | Model | Accuracy | Log loss | Brier |
 |---|---|---|---|---|---|
-| 2026-12-10 | 54 | Elo | 51.9% | 0.7026 | 0.2547 |
-| | | Always home | 50.0% | 0.6964 | 0.2516 |
+| 2026-12-10 | 100 | Elo | 53.0% | 0.6941 | 0.2506 |
+| | | Always home | 56.0% | 0.6867 | 0.2468 |
 
-*Snapshot as of 2026-12-19.* 54 games is far too few to judge. The standard error on accuracy is about ±7 points, and the backtest of this season's first 441 games gave 56.2%. The numbers are reported as they come, good or bad. The job missed 13 games in its first two days, before its schedule settled. They can't be filled in afterwards, so they are counted as missed.
+*Snapshot as of 2026-12-27.* Elo is behind the baseline so far, but 100 games is far too few to judge. The standard error on accuracy is about ±5 points, and the gap in log loss is smaller than its own standard error. The backtest of all 613 games this season through the same date gives Elo 58.2% and always home 53.0%. The numbers are reported as they come, good or bad. The job has missed 15 games: 13 in its first two days, and one each on December 20 and 21, when no scheduled run finished before an early game. They can't be filled in afterwards, so they are counted as missed.
 
 ## How it's evaluated
 
@@ -54,6 +54,7 @@ pytest                             # run the tests (no network needed)
 | `python -m nhlpred.ingest --current` | Refresh only the season in progress |
 | `python -m nhlpred.report` | Per-season data checks and the home-team baseline |
 | `python -m nhlpred.tune_elo` | Re-run the grid search that chose Elo's settings |
+| `python -m nhlpred.backtest` | Rebuild `reports/backtest.json`, the backtest tables the web page shows |
 | `python -m nhlpred.daily --dry-run` | Show today's predictions without storing anything (only the scheduled job writes the live log) |
 
 ## How it works
@@ -72,6 +73,7 @@ nhlpred/report.py        per-season data checks and the home-team baseline
 nhlpred/elo.py           Elo ratings: a pre-game probability for every game, then an update
 nhlpred/evaluate.py      accuracy, log loss, Brier and calibration for any model's predictions
 nhlpred/tune_elo.py      grid search for Elo's settings on the validation seasons
+nhlpred/backtest.py      scores every model on the validation and test seasons, saved for the web page
 nhlpred/clock.py         UTC timestamps, and "today" as the league's Eastern date
 nhlpred/predictions.py   the append-only live log: one prediction per game, never after puck drop
 nhlpred/daily.py         the daily job: refresh results, predict today's games, grade the live record

@@ -1,0 +1,148 @@
+{
+  "label": "Backtest: models replayed over past seasons. These are not live predictions.",
+  "splits": {
+    "test": {
+      "title": "Test",
+      "note": "Scored once, after every setting was frozen. This is the honest estimate.",
+      "results": {
+        "elo": {
+          "first_season": 20232024,
+          "last_season": 20252026,
+          "games": 3918,
+          "unpredicted": 0,
+          "model": {
+            "accuracy": 0.5740173557937723,
+            "log_loss": 0.6750434447050245,
+            "brier": 0.2411473977963564
+          },
+          "baseline": {
+            "accuracy": 0.5416028586013272,
+            "log_loss": 0.689690400597784,
+            "brier": 0.24827358415241507,
+            "p_home": 0.5395095367847411,
+            "from_games": 9542
+          }
+        }
+      }
+    },
+    "validation": {
+      "title": "Validation",
+      "note": "Settings were chosen on these seasons, so these numbers flatter the models.",
+      "results": {
+        "elo": {
+          "first_season": 20212022,
+          "last_season": 20222023,
+          "games": 2615,
+          "unpredicted": 0,
+          "model": {
+            "accuracy": 0.6072657743785851,
+            "log_loss": 0.6568158829459482,
+            "brier": 0.2322733326384693
+          },
+          "baseline": {
+            "accuracy": 0.530019120458891,
+            "log_loss": 0.6916876915736786,
+            "brier": 0.24926975906341287,
+            "p_home": 0.5430922477262884,
+            "from_games": 6927
+          }
+        }
+      }
+    }
+  },
+  "calibration": {
+    "elo": [
+      {
+        "low": 0.2,
+        "high": 0.25,
+        "games": 23,
+        "predicted": 0.23213537415541777,
+        "actual": 0.2608695652173913
+      },
+      {
+        "low": 0.25,
+        "high": 0.3,
+        "games": 69,
+        "predicted": 0.27778067575153903,
+        "actual": 0.37681159420289856
+      },
+      {
+        "low": 0.3,
+        "high": 0.35,
+        "games": 128,
+        "predicted": 0.32737557155122726,
+        "actual": 0.3359375
+      },
+      {
+        "low": 0.35,
+        "high": 0.4,
+        "games": 277,
+        "predicted": 0.3783818008945839,
+        "actual": 0.4332129963898917
+      },
+      {
+        "low": 0.4,
+        "high": 0.45,
+        "games": 401,
+        "predicted": 0.4267952880456622,
+        "actual": 0.4713216957605985
+      },
+      {
+        "low": 0.45,
+        "high": 0.5,
+        "games": 581,
+        "predicted": 0.4767375508635666,
+        "actual": 0.5025817555938038
+      },
+      {
+        "low": 0.5,
+        "high": 0.55,
+        "games": 691,
+        "predicted": 0.5252479281223861,
+        "actual": 0.5397973950795948
+      },
+      {
+        "low": 0.55,
+        "high": 0.6,
+        "games": 601,
+        "predicted": 0.5737164920881811,
+        "actual": 0.540765391014975
+      },
+      {
+        "low": 0.6,
+        "high": 0.65,
+        "games": 527,
+        "predicted": 0.6242714976730327,
+        "actual": 0.6166982922201139
+      },
+      {
+        "low": 0.65,
+        "high": 0.7,
+        "games": 351,
+        "predicted": 0.6730202881012113,
+        "actual": 0.6638176638176638
+      },
+      {
+        "low": 0.7,
+        "high": 0.75,
+        "games": 163,
+        "predicted": 0.7228772322903846,
+        "actual": 0.6441717791411042
+      },
+      {
+        "low": 0.75,
+        "high": 0.8,
+        "games": 84,
+        "predicted": 0.7700109325921224,
+        "actual": 0.7857142857142857
+      },
+      {
+        "low": 0.8,
+        "high": 0.85,
+        "games": 22,
+        "predicted": 0.8149735034564319,
+        "actual": 0.8636363636363636
+      }
+    ]
+  }
+}

@@ -9,24 +9,24 @@
       ],
       "since": "2026-12-10",
       "predictions": 105,
-      "graded": 99,
-      "pending": 6,
+      "graded": 101,
+      "pending": 4,
       "outside_headline": 1,
       "missed": 15,
       "result": {
         "first_season": 20262027,
         "last_season": 20262027,
-        "games": 98,
+        "games": 100,
         "unpredicted": 509,
         "model": {
-          "accuracy": 0.5306122448979592,
-          "log_loss": 0.6929874880115504,
-          "brier": 0.2501060878135306
+          "accuracy": 0.53,
+          "log_loss": 0.6940789613354855,
+          "brier": 0.25063585034583
         },
         "baseline": {
-          "accuracy": 0.5714285714285714,
-          "log_loss": 0.6848894061778343,
-          "brier": 0.2458782565416274,
+          "accuracy": 0.56,
+          "log_loss": 0.6867273628046793,
+          "brier": 0.24679525930112642,
           "p_home": 0.5401188707280832,
           "from_games": 13460
         }
@@ -34,6 +34,28 @@
     }
   },
   "recent": [
+    {
+      "game_id": 2026020614,
+      "game_date": "2026-12-27",
+      "home_team": "STL",
+      "away_team": "NYR",
+      "p_home": 0.597619,
+      "home_score": 2,
+      "away_score": 4,
+      "home_win": 0,
+      "in_headline": true
+    },
+    {
+      "game_id": 2026020613,
+      "game_date": "2026-12-27",
+      "home_team": "CBJ",
+      "away_team": "EDM",
+      "p_home": 0.442764,
+      "home_score": 3,
+      "away_score": 4,
+      "home_win": 0,
+      "in_headline": true
+    },
     {
       "game_id": 2026020612,
       "game_date": "2026-12-27",
@@ -176,28 +198,6 @@
       "away_score": 1,
       "home_win": 1,
       "in_headline": true
-    },
-    {
-      "game_id": 2026020599,
-      "game_date": "2026-12-22",
-      "home_team": "SEA",
-      "away_team": "SJS",
-      "p_home": 0.505773,
-      "home_score": 2,
-      "away_score": 5,
-      "home_win": 0,
-      "in_headline": true
-    },
-    {
-      "game_id": 2026020598,
-      "game_date": "2026-12-22",
-      "home_team": "MIN",
-      "away_team": "LAK",
-      "p_home": 0.673084,
-      "home_score": 3,
-      "away_score": 9,
-      "home_win": 0,
-      "in_headline": true
     }
   ],
   "ratings": [
@@ -211,7 +211,7 @@
     },
     {
       "team": "EDM",
-      "rating": 1566.4
+      "rating": 1571.3
     },
     {
       "team": "NJD",
@@ -246,12 +246,12 @@
       "rating": 1525.5
     },
     {
-      "team": "STL",
-      "rating": 1524.2
-    },
-    {
       "team": "MTL",
       "rating": 1521.6
+    },
+    {
+      "team": "STL",
+      "rating": 1517.6
     },
     {
       "team": "VGK",
@@ -266,10 +266,6 @@
       "rating": 1502.7
     },
     {
-      "team": "CBJ",
-      "rating": 1501.5
-    },
-    {
       "team": "NSH",
       "rating": 1499.6
     },
@@ -278,12 +274,16 @@
       "rating": 1496.7
     },
     {
+      "team": "CBJ",
+      "rating": 1496.6
+    },
+    {
       "team": "NYI",
       "rating": 1489.1
     },
     {
       "team": "NYR",
-      "rating": 1480.5
+      "rating": 1487.1
     },
     {
       "team": "ANA",

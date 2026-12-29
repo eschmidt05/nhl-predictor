@@ -9,24 +9,24 @@
       ],
       "since": "2026-12-10",
       "predictions": 112,
-      "graded": 106,
-      "pending": 6,
+      "graded": 111,
+      "pending": 1,
       "outside_headline": 1,
       "missed": 15,
       "result": {
         "first_season": 20262027,
         "last_season": 20262027,
-        "games": 105,
+        "games": 110,
         "unpredicted": 509,
         "model": {
-          "accuracy": 0.5142857142857142,
-          "log_loss": 0.6984229775556543,
-          "brier": 0.2527653153874476
+          "accuracy": 0.509090909090909,
+          "log_loss": 0.6993248707524432,
+          "brier": 0.2532016390192182
         },
         "baseline": {
-          "accuracy": 0.5714285714285714,
-          "log_loss": 0.6848894061778346,
-          "brier": 0.24587825654162734,
+          "accuracy": 0.5727272727272728,
+          "log_loss": 0.6846805474702387,
+          "brier": 0.2457740516825933,
           "p_home": 0.5401188707280832,
           "from_games": 13460
         }
@@ -34,6 +34,61 @@
     }
   },
   "recent": [
+    {
+      "game_id": 2026020624,
+      "game_date": "2026-12-28",
+      "home_team": "WPG",
+      "away_team": "SJS",
+      "p_home": 0.578213,
+      "home_score": 0,
+      "away_score": 5,
+      "home_win": 0,
+      "in_headline": true
+    },
+    {
+      "game_id": 2026020623,
+      "game_date": "2026-12-28",
+      "home_team": "CAR",
+      "away_team": "TBL",
+      "p_home": 0.694973,
+      "home_score": 6,
+      "away_score": 2,
+      "home_win": 1,
+      "in_headline": true
+    },
+    {
+      "game_id": 2026020622,
+      "game_date": "2026-12-28",
+      "home_team": "WSH",
+      "away_team": "EDM",
+      "p_home": 0.487398,
+      "home_score": 4,
+      "away_score": 2,
+      "home_win": 1,
+      "in_headline": true
+    },
+    {
+      "game_id": 2026020621,
+      "game_date": "2026-12-28",
+      "home_team": "FLA",
+      "away_team": "NSH",
+      "p_home": 0.581607,
+      "home_score": 3,
+      "away_score": 2,
+      "home_win": 1,
+      "in_headline": true
+    },
+    {
+      "game_id": 2026020620,
+      "game_date": "2026-12-28",
+      "home_team": "BUF",
+      "away_team": "DET",
+      "p_home": 0.668309,
+      "home_score": 2,
+      "away_score": 6,
+      "home_win": 0,
+      "in_headline": true
+    },
     {
       "game_id": 2026020619,
       "game_date": "2026-12-28",
@@ -143,75 +198,20 @@
       "away_score": 0,
       "home_win": 1,
       "in_headline": true
-    },
-    {
-      "game_id": 2026020609,
-      "game_date": "2026-12-26",
-      "home_team": "CGY",
-      "away_team": "VAN",
-      "p_home": 0.654553,
-      "home_score": 2,
-      "away_score": 1,
-      "home_win": 1,
-      "in_headline": true
-    },
-    {
-      "game_id": 2026020608,
-      "game_date": "2026-12-26",
-      "home_team": "MIN",
-      "away_team": "WPG",
-      "p_home": 0.605376,
-      "home_score": 2,
-      "away_score": 3,
-      "home_win": 0,
-      "in_headline": true
-    },
-    {
-      "game_id": 2026020607,
-      "game_date": "2026-12-26",
-      "home_team": "NSH",
-      "away_team": "DET",
-      "p_home": 0.595866,
-      "home_score": 3,
-      "away_score": 1,
-      "home_win": 1,
-      "in_headline": true
-    },
-    {
-      "game_id": 2026020606,
-      "game_date": "2026-12-26",
-      "home_team": "CAR",
-      "away_team": "PIT",
-      "p_home": 0.757883,
-      "home_score": 8,
-      "away_score": 2,
-      "home_win": 1,
-      "in_headline": true
-    },
-    {
-      "game_id": 2026020605,
-      "game_date": "2026-12-26",
-      "home_team": "WSH",
-      "away_team": "CBJ",
-      "p_home": 0.573834,
-      "home_score": 6,
-      "away_score": 4,
-      "home_win": 1,
-      "in_headline": true
     }
   ],
   "ratings": [
     {
       "team": "CAR",
-      "rating": 1643.5
-    },
-    {
-      "team": "EDM",
-      "rating": 1571.3
+      "rating": 1646.9
     },
     {
       "team": "COL",
       "rating": 1568.5
+    },
+    {
+      "team": "EDM",
+      "rating": 1565.6
     },
     {
       "team": "DAL",
@@ -222,24 +222,24 @@
       "rating": 1550.9
     },
     {
-      "team": "BUF",
-      "rating": 1545.0
-    },
-    {
       "team": "MIN",
       "rating": 1543.4
     },
     {
       "team": "WSH",
-      "rating": 1537.5
+      "rating": 1543.2
+    },
+    {
+      "team": "BUF",
+      "rating": 1537.7
+    },
+    {
+      "team": "FLA",
+      "rating": 1536.5
     },
     {
       "team": "OTT",
       "rating": 1534.9
-    },
-    {
-      "team": "FLA",
-      "rating": 1531.9
     },
     {
       "team": "MTL",
@@ -247,7 +247,7 @@
     },
     {
       "team": "TBL",
-      "rating": 1525.5
+      "rating": 1522.1
     },
     {
       "team": "STL",
@@ -262,20 +262,20 @@
       "rating": 1507.8
     },
     {
-      "team": "WPG",
-      "rating": 1502.7
-    },
-    {
-      "team": "NSH",
-      "rating": 1499.6
-    },
-    {
       "team": "UTA",
       "rating": 1496.7
     },
     {
       "team": "CBJ",
       "rating": 1496.6
+    },
+    {
+      "team": "WPG",
+      "rating": 1496.3
+    },
+    {
+      "team": "NSH",
+      "rating": 1495.0
     },
     {
       "team": "NYI",
@@ -291,7 +291,7 @@
     },
     {
       "team": "SJS",
-      "rating": 1472.9
+      "rating": 1479.3
     },
     {
       "team": "PHI",
@@ -307,7 +307,7 @@
     },
     {
       "team": "DET",
-      "rating": 1448.3
+      "rating": 1455.7
     },
     {
       "team": "CGY",

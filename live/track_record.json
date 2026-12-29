@@ -8,25 +8,25 @@
         "k=11;home_adv=25;carry_over=0.800"
       ],
       "since": "2026-12-10",
-      "predictions": 112,
-      "graded": 111,
-      "pending": 1,
+      "predictions": 123,
+      "graded": 112,
+      "pending": 11,
       "outside_headline": 1,
       "missed": 15,
       "result": {
         "first_season": 20262027,
         "last_season": 20262027,
-        "games": 110,
+        "games": 111,
         "unpredicted": 509,
         "model": {
-          "accuracy": 0.509090909090909,
-          "log_loss": 0.6993248707524432,
-          "brier": 0.2532016390192182
+          "accuracy": 0.5135135135135135,
+          "log_loss": 0.6972017547911239,
+          "brier": 0.25216069924863066
         },
         "baseline": {
-          "accuracy": 0.5727272727272728,
-          "log_loss": 0.6846805474702387,
-          "brier": 0.2457740516825933,
+          "accuracy": 0.5675675675675675,
+          "log_loss": 0.6855103374706877,
+          "brier": 0.24618805477118777,
           "p_home": 0.5401188707280832,
           "from_games": 13460
         }
@@ -34,6 +34,17 @@
     }
   },
   "recent": [
+    {
+      "game_id": 2026020625,
+      "game_date": "2026-12-28",
+      "home_team": "VAN",
+      "away_team": "LAK",
+      "p_home": 0.371022,
+      "home_score": 2,
+      "away_score": 3,
+      "home_win": 0,
+      "in_headline": true
+    },
     {
       "game_id": 2026020624,
       "game_date": "2026-12-28",
@@ -187,17 +198,6 @@
       "away_score": 3,
       "home_win": 1,
       "in_headline": true
-    },
-    {
-      "game_id": 2026020610,
-      "game_date": "2026-12-26",
-      "home_team": "LAK",
-      "away_team": "UTA",
-      "p_home": 0.474417,
-      "home_score": 4,
-      "away_score": 0,
-      "home_win": 1,
-      "in_headline": true
     }
   ],
   "ratings": [
@@ -294,12 +294,12 @@
       "rating": 1479.3
     },
     {
-      "team": "PHI",
-      "rating": 1469.3
+      "team": "LAK",
+      "rating": 1469.6
     },
     {
-      "team": "LAK",
-      "rating": 1465.5
+      "team": "PHI",
+      "rating": 1469.3
     },
     {
       "team": "PIT",
@@ -327,7 +327,7 @@
     },
     {
       "team": "VAN",
-      "rating": 1348.8
+      "rating": 1344.7
     }
   ]
 }

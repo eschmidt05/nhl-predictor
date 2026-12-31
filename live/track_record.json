@@ -9,24 +9,24 @@
       ],
       "since": "2026-12-10",
       "predictions": 128,
-      "graded": 123,
-      "pending": 5,
+      "graded": 124,
+      "pending": 4,
       "outside_headline": 1,
       "missed": 15,
       "result": {
         "first_season": 20262027,
         "last_season": 20262027,
-        "games": 122,
+        "games": 123,
         "unpredicted": 509,
         "model": {
-          "accuracy": 0.5081967213114754,
-          "log_loss": 0.6961856847068417,
-          "brier": 0.25169362177801646
+          "accuracy": 0.5121951219512195,
+          "log_loss": 0.6956376551463628,
+          "brier": 0.2514185687314391
         },
         "baseline": {
-          "accuracy": 0.5655737704918032,
-          "log_loss": 0.6858309823186366,
-          "brier": 0.24634803254546894,
+          "accuracy": 0.5609756097560976,
+          "log_loss": 0.6865704640682418,
+          "brier": 0.24671697857775438,
           "p_home": 0.5401188707280832,
           "from_games": 13460
         }
@@ -34,6 +34,17 @@
     }
   },
   "recent": [
+    {
+      "game_id": 2026020637,
+      "game_date": "2026-12-30",
+      "home_team": "NYI",
+      "away_team": "WSH",
+      "p_home": 0.466757,
+      "home_score": 2,
+      "away_score": 4,
+      "home_win": 0,
+      "in_headline": true
+    },
     {
       "game_id": 2026020636,
       "game_date": "2026-12-29",
@@ -187,17 +198,6 @@
       "away_score": 2,
       "home_win": 1,
       "in_headline": true
-    },
-    {
-      "game_id": 2026020622,
-      "game_date": "2026-12-28",
-      "home_team": "WSH",
-      "away_team": "EDM",
-      "p_home": 0.487398,
-      "home_score": 4,
-      "away_score": 2,
-      "home_win": 1,
-      "in_headline": true
     }
   ],
   "ratings": [
@@ -214,6 +214,10 @@
       "rating": 1565.6
     },
     {
+      "team": "WSH",
+      "rating": 1548.3
+    },
+    {
       "team": "DAL",
       "rating": 1546.5
     },
@@ -224,10 +228,6 @@
     {
       "team": "MIN",
       "rating": 1543.4
-    },
-    {
-      "team": "WSH",
-      "rating": 1543.2
     },
     {
       "team": "OTT",
@@ -278,12 +278,12 @@
       "rating": 1496.3
     },
     {
-      "team": "NYI",
-      "rating": 1495.0
-    },
-    {
       "team": "NYR",
       "rating": 1491.7
+    },
+    {
+      "team": "NYI",
+      "rating": 1489.9
     },
     {
       "team": "ANA",

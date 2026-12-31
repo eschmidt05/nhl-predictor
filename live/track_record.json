@@ -8,25 +8,25 @@
         "k=11;home_adv=25;carry_over=0.800"
       ],
       "since": "2026-12-10",
-      "predictions": 128,
-      "graded": 125,
-      "pending": 3,
+      "predictions": 136,
+      "graded": 128,
+      "pending": 8,
       "outside_headline": 1,
       "missed": 15,
       "result": {
         "first_season": 20262027,
         "last_season": 20262027,
-        "games": 124,
+        "games": 127,
         "unpredicted": 509,
         "model": {
-          "accuracy": 0.5161290322580645,
-          "log_loss": 0.6950837478913556,
-          "brier": 0.2511406270730323
+          "accuracy": 0.5196850393700787,
+          "log_loss": 0.6945556950347711,
+          "brier": 0.2508735561777481
         },
         "baseline": {
-          "accuracy": 0.5645161290322581,
-          "log_loss": 0.6860010734924589,
-          "brier": 0.24643289530745324,
+          "accuracy": 0.5669291338582677,
+          "log_loss": 0.6856130111490337,
+          "brier": 0.24623928125009137,
           "p_home": 0.5401188707280832,
           "from_games": 13460
         }
@@ -34,6 +34,39 @@
     }
   },
   "recent": [
+    {
+      "game_id": 2026020641,
+      "game_date": "2026-12-30",
+      "home_team": "LAK",
+      "away_team": "TOR",
+      "p_home": 0.612478,
+      "home_score": 3,
+      "away_score": 2,
+      "home_win": 1,
+      "in_headline": true
+    },
+    {
+      "game_id": 2026020640,
+      "game_date": "2026-12-30",
+      "home_team": "VAN",
+      "away_team": "SEA",
+      "p_home": 0.399525,
+      "home_score": 3,
+      "away_score": 1,
+      "home_win": 1,
+      "in_headline": true
+    },
+    {
+      "game_id": 2026020639,
+      "game_date": "2026-12-30",
+      "home_team": "BOS",
+      "away_team": "EDM",
+      "p_home": 0.456903,
+      "home_score": 1,
+      "away_score": 4,
+      "home_win": 0,
+      "in_headline": true
+    },
     {
       "game_id": 2026020638,
       "game_date": "2026-12-30",
@@ -165,39 +198,6 @@
       "away_score": 2,
       "home_win": 1,
       "in_headline": true
-    },
-    {
-      "game_id": 2026020626,
-      "game_date": "2026-12-29",
-      "home_team": "MTL",
-      "away_team": "CBJ",
-      "p_home": 0.57944,
-      "home_score": 3,
-      "away_score": 4,
-      "home_win": 0,
-      "in_headline": true
-    },
-    {
-      "game_id": 2026020625,
-      "game_date": "2026-12-28",
-      "home_team": "VAN",
-      "away_team": "LAK",
-      "p_home": 0.371022,
-      "home_score": 2,
-      "away_score": 3,
-      "home_win": 0,
-      "in_headline": true
-    },
-    {
-      "game_id": 2026020624,
-      "game_date": "2026-12-28",
-      "home_team": "WPG",
-      "away_team": "SJS",
-      "p_home": 0.578213,
-      "home_score": 0,
-      "away_score": 5,
-      "home_win": 0,
-      "in_headline": true
     }
   ],
   "ratings": [
@@ -211,7 +211,7 @@
     },
     {
       "team": "EDM",
-      "rating": 1565.6
+      "rating": 1570.7
     },
     {
       "team": "WSH",
@@ -259,7 +259,7 @@
     },
     {
       "team": "BOS",
-      "rating": 1510.6
+      "rating": 1505.6
     },
     {
       "team": "CBJ",
@@ -290,12 +290,12 @@
       "rating": 1476.5
     },
     {
-      "team": "SJS",
-      "rating": 1473.6
+      "team": "LAK",
+      "rating": 1473.8
     },
     {
-      "team": "LAK",
-      "rating": 1469.6
+      "team": "SJS",
+      "rating": 1473.6
     },
     {
       "team": "PHI",
@@ -315,19 +315,19 @@
     },
     {
       "team": "SEA",
-      "rating": 1440.5
-    },
-    {
-      "team": "TOR",
-      "rating": 1415.1
+      "rating": 1433.9
     },
     {
       "team": "CHI",
       "rating": 1411.5
     },
     {
+      "team": "TOR",
+      "rating": 1410.8
+    },
+    {
       "team": "VAN",
-      "rating": 1344.7
+      "rating": 1351.3
     }
   ]
 }

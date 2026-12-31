@@ -9,24 +9,24 @@
       ],
       "since": "2026-12-10",
       "predictions": 128,
-      "graded": 124,
-      "pending": 4,
+      "graded": 125,
+      "pending": 3,
       "outside_headline": 1,
       "missed": 15,
       "result": {
         "first_season": 20262027,
         "last_season": 20262027,
-        "games": 123,
+        "games": 124,
         "unpredicted": 509,
         "model": {
-          "accuracy": 0.5121951219512195,
-          "log_loss": 0.6956376551463628,
-          "brier": 0.2514185687314391
+          "accuracy": 0.5161290322580645,
+          "log_loss": 0.6950837478913556,
+          "brier": 0.2511406270730323
         },
         "baseline": {
-          "accuracy": 0.5609756097560976,
-          "log_loss": 0.6865704640682418,
-          "brier": 0.24671697857775438,
+          "accuracy": 0.5645161290322581,
+          "log_loss": 0.6860010734924589,
+          "brier": 0.24643289530745324,
           "p_home": 0.5401188707280832,
           "from_games": 13460
         }
@@ -34,6 +34,17 @@
     }
   },
   "recent": [
+    {
+      "game_id": 2026020638,
+      "game_date": "2026-12-30",
+      "home_team": "FLA",
+      "away_team": "BUF",
+      "p_home": 0.534217,
+      "home_score": 4,
+      "away_score": 3,
+      "home_win": 1,
+      "in_headline": true
+    },
     {
       "game_id": 2026020637,
       "game_date": "2026-12-30",
@@ -187,17 +198,6 @@
       "away_score": 5,
       "home_win": 0,
       "in_headline": true
-    },
-    {
-      "game_id": 2026020623,
-      "game_date": "2026-12-28",
-      "home_team": "CAR",
-      "away_team": "TBL",
-      "p_home": 0.694973,
-      "home_score": 6,
-      "away_score": 2,
-      "home_win": 1,
-      "in_headline": true
     }
   ],
   "ratings": [
@@ -230,16 +230,16 @@
       "rating": 1543.4
     },
     {
+      "team": "FLA",
+      "rating": 1541.6
+    },
+    {
       "team": "OTT",
       "rating": 1540.3
     },
     {
       "team": "BUF",
-      "rating": 1537.7
-    },
-    {
-      "team": "FLA",
-      "rating": 1536.5
+      "rating": 1532.5
     },
     {
       "team": "MTL",

@@ -8,25 +8,25 @@
         "k=11;home_adv=25;carry_over=0.800"
       ],
       "since": "2026-12-10",
-      "predictions": 136,
-      "graded": 134,
-      "pending": 2,
+      "predictions": 141,
+      "graded": 136,
+      "pending": 5,
       "outside_headline": 2,
       "missed": 15,
       "result": {
         "first_season": 20262027,
         "last_season": 20262027,
-        "games": 132,
+        "games": 134,
         "unpredicted": 509,
         "model": {
-          "accuracy": 0.5227272727272727,
-          "log_loss": 0.6902526672318867,
-          "brier": 0.24883370016051518
+          "accuracy": 0.5149253731343284,
+          "log_loss": 0.6927219756634638,
+          "brier": 0.25004646045988055
         },
         "baseline": {
-          "accuracy": 0.553030303030303,
-          "log_loss": 0.6878482378687786,
-          "brier": 0.24735449204460866,
+          "accuracy": 0.5522388059701493,
+          "log_loss": 0.6879755273796269,
+          "brier": 0.24741799998108463,
           "p_home": 0.5401188707280832,
           "from_games": 13460
         }
@@ -34,6 +34,28 @@
     }
   },
   "recent": [
+    {
+      "game_id": 2026020649,
+      "game_date": "2026-12-31",
+      "home_team": "DAL",
+      "away_team": "NYR",
+      "p_home": 0.612956,
+      "home_score": 4,
+      "away_score": 5,
+      "home_win": 0,
+      "in_headline": true
+    },
+    {
+      "game_id": 2026020648,
+      "game_date": "2026-12-31",
+      "home_team": "CGY",
+      "away_team": "WPG",
+      "p_home": 0.46665,
+      "home_score": 5,
+      "away_score": 2,
+      "home_win": 1,
+      "in_headline": true
+    },
     {
       "game_id": 2026020647,
       "game_date": "2026-12-31",
@@ -176,28 +198,6 @@
       "away_score": 1,
       "home_win": 1,
       "in_headline": true
-    },
-    {
-      "game_id": 2026020634,
-      "game_date": "2026-12-29",
-      "home_team": "UTA",
-      "away_team": "NJD",
-      "p_home": 0.458078,
-      "home_score": 5,
-      "away_score": 2,
-      "home_win": 1,
-      "in_headline": true
-    },
-    {
-      "game_id": 2026020633,
-      "game_date": "2026-12-29",
-      "home_team": "COL",
-      "away_team": "STL",
-      "p_home": 0.607561,
-      "home_score": 5,
-      "away_score": 3,
-      "home_win": 1,
-      "in_headline": true
     }
   ],
   "ratings": [
@@ -218,10 +218,6 @@
       "rating": 1553.5
     },
     {
-      "team": "DAL",
-      "rating": 1546.5
-    },
-    {
       "team": "NJD",
       "rating": 1545.0
     },
@@ -236,6 +232,10 @@
     {
       "team": "FLA",
       "rating": 1541.6
+    },
+    {
+      "team": "DAL",
+      "rating": 1539.8
     },
     {
       "team": "BUF",
@@ -270,16 +270,16 @@
       "rating": 1501.4
     },
     {
+      "team": "NYR",
+      "rating": 1498.4
+    },
+    {
       "team": "CBJ",
       "rating": 1497.8
     },
     {
       "team": "WPG",
-      "rating": 1496.3
-    },
-    {
-      "team": "NYR",
-      "rating": 1491.7
+      "rating": 1490.5
     },
     {
       "team": "NYI",
@@ -307,7 +307,7 @@
     },
     {
       "team": "CGY",
-      "rating": 1448.1
+      "rating": 1454.0
     },
     {
       "team": "DET",

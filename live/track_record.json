@@ -9,24 +9,24 @@
       ],
       "since": "2026-12-10",
       "predictions": 136,
-      "graded": 132,
-      "pending": 4,
+      "graded": 133,
+      "pending": 3,
       "outside_headline": 1,
       "missed": 15,
       "result": {
         "first_season": 20262027,
         "last_season": 20262027,
-        "games": 131,
+        "games": 132,
         "unpredicted": 509,
         "model": {
-          "accuracy": 0.5267175572519084,
-          "log_loss": 0.689686145278649,
-          "brier": 0.24855302154552675
+          "accuracy": 0.5227272727272727,
+          "log_loss": 0.6902526672318867,
+          "brier": 0.24883370016051518
         },
         "baseline": {
-          "accuracy": 0.5572519083969466,
-          "log_loss": 0.6871693142073182,
-          "brier": 0.24701575996466993,
+          "accuracy": 0.553030303030303,
+          "log_loss": 0.6878482378687786,
+          "brier": 0.24735449204460866,
           "p_home": 0.5401188707280832,
           "from_games": 13460
         }
@@ -34,6 +34,17 @@
     }
   },
   "recent": [
+    {
+      "game_id": 2026020646,
+      "game_date": "2026-12-31",
+      "home_team": "VGK",
+      "away_team": "STL",
+      "p_home": 0.534418,
+      "home_score": 2,
+      "away_score": 4,
+      "home_win": 0,
+      "in_headline": true
+    },
     {
       "game_id": 2026020645,
       "game_date": "2026-12-31",
@@ -187,17 +198,6 @@
       "away_score": 1,
       "home_win": 1,
       "in_headline": true
-    },
-    {
-      "game_id": 2026020631,
-      "game_date": "2026-12-29",
-      "home_team": "CHI",
-      "away_team": "VGK",
-      "p_home": 0.404952,
-      "home_score": 2,
-      "away_score": 5,
-      "home_win": 0,
-      "in_headline": true
     }
   ],
   "ratings": [
@@ -247,15 +247,15 @@
     },
     {
       "team": "STL",
-      "rating": 1513.3
-    },
-    {
-      "team": "VGK",
-      "rating": 1512.3
+      "rating": 1519.2
     },
     {
       "team": "TBL",
       "rating": 1510.0
+    },
+    {
+      "team": "VGK",
+      "rating": 1506.4
     },
     {
       "team": "BOS",

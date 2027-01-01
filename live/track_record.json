@@ -9,24 +9,24 @@
       ],
       "since": "2026-12-10",
       "predictions": 141,
-      "graded": 136,
-      "pending": 5,
+      "graded": 138,
+      "pending": 3,
       "outside_headline": 2,
       "missed": 15,
       "result": {
         "first_season": 20262027,
         "last_season": 20262027,
-        "games": 134,
+        "games": 136,
         "unpredicted": 509,
         "model": {
-          "accuracy": 0.5149253731343284,
-          "log_loss": 0.6927219756634638,
-          "brier": 0.25004646045988055
+          "accuracy": 0.5073529411764706,
+          "log_loss": 0.6946644745750363,
+          "brier": 0.25100290119956614
         },
         "baseline": {
-          "accuracy": 0.5522388059701493,
-          "log_loss": 0.6879755273796269,
-          "brier": 0.24741799998108463,
+          "accuracy": 0.5588235294117647,
+          "log_loss": 0.6869165642221493,
+          "brier": 0.24688965664401596,
           "p_home": 0.5401188707280832,
           "from_games": 13460
         }
@@ -34,6 +34,28 @@
     }
   },
   "recent": [
+    {
+      "game_id": 2026020651,
+      "game_date": "2027-01-01",
+      "home_team": "CHI",
+      "away_team": "BOS",
+      "p_home": 0.401846,
+      "home_score": 3,
+      "away_score": 2,
+      "home_win": 1,
+      "in_headline": true
+    },
+    {
+      "game_id": 2026020650,
+      "game_date": "2027-01-01",
+      "home_team": "NSH",
+      "away_team": "FLA",
+      "p_home": 0.478099,
+      "home_score": 4,
+      "away_score": 3,
+      "home_win": 1,
+      "in_headline": true
+    },
     {
       "game_id": 2026020649,
       "game_date": "2026-12-31",
@@ -176,28 +198,6 @@
       "away_score": 4,
       "home_win": 0,
       "in_headline": true
-    },
-    {
-      "game_id": 2026020636,
-      "game_date": "2026-12-29",
-      "home_team": "ANA",
-      "away_team": "TOR",
-      "p_home": 0.640705,
-      "home_score": 2,
-      "away_score": 5,
-      "home_win": 0,
-      "in_headline": true
-    },
-    {
-      "game_id": 2026020635,
-      "game_date": "2026-12-29",
-      "home_team": "SEA",
-      "away_team": "PHI",
-      "p_home": 0.48637,
-      "home_score": 3,
-      "away_score": 1,
-      "home_win": 1,
-      "in_headline": true
     }
   ],
   "ratings": [
@@ -230,12 +230,12 @@
       "rating": 1543.4
     },
     {
-      "team": "FLA",
-      "rating": 1541.6
-    },
-    {
       "team": "DAL",
       "rating": 1539.8
+    },
+    {
+      "team": "FLA",
+      "rating": 1535.9
     },
     {
       "team": "BUF",
@@ -258,16 +258,16 @@
       "rating": 1509.3
     },
     {
+      "team": "NSH",
+      "rating": 1507.1
+    },
+    {
       "team": "VGK",
       "rating": 1506.4
     },
     {
       "team": "BOS",
-      "rating": 1505.6
-    },
-    {
-      "team": "NSH",
-      "rating": 1501.4
+      "rating": 1499.0
     },
     {
       "team": "NYR",
@@ -319,7 +319,7 @@
     },
     {
       "team": "CHI",
-      "rating": 1411.5
+      "rating": 1418.1
     },
     {
       "team": "TOR",

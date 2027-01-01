@@ -9,9 +9,9 @@
       ],
       "since": "2026-12-10",
       "predictions": 136,
-      "graded": 133,
-      "pending": 3,
-      "outside_headline": 1,
+      "graded": 134,
+      "pending": 2,
+      "outside_headline": 2,
       "missed": 15,
       "result": {
         "first_season": 20262027,
@@ -34,6 +34,17 @@
     }
   },
   "recent": [
+    {
+      "game_id": 2026020647,
+      "game_date": "2026-12-31",
+      "home_team": "UTA",
+      "away_team": "COL",
+      "p_home": 0.400369,
+      "home_score": 2,
+      "away_score": 1,
+      "home_win": 1,
+      "in_headline": false
+    },
     {
       "game_id": 2026020646,
       "game_date": "2026-12-31",
@@ -187,17 +198,6 @@
       "away_score": 3,
       "home_win": 1,
       "in_headline": true
-    },
-    {
-      "game_id": 2026020632,
-      "game_date": "2026-12-29",
-      "home_team": "CGY",
-      "away_team": "SJS",
-      "p_home": 0.482999,
-      "home_score": 5,
-      "away_score": 1,
-      "home_win": 1,
-      "in_headline": true
     }
   ],
   "ratings": [
@@ -206,12 +206,12 @@
       "rating": 1653.0
     },
     {
-      "team": "COL",
-      "rating": 1572.9
-    },
-    {
       "team": "EDM",
       "rating": 1570.7
+    },
+    {
+      "team": "COL",
+      "rating": 1566.3
     },
     {
       "team": "WSH",
@@ -254,16 +254,16 @@
       "rating": 1510.0
     },
     {
+      "team": "UTA",
+      "rating": 1509.3
+    },
+    {
       "team": "VGK",
       "rating": 1506.4
     },
     {
       "team": "BOS",
       "rating": 1505.6
-    },
-    {
-      "team": "UTA",
-      "rating": 1502.7
     },
     {
       "team": "NSH",

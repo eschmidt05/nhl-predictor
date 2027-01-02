@@ -9,24 +9,24 @@
       ],
       "since": "2026-12-10",
       "predictions": 141,
-      "graded": 138,
-      "pending": 3,
+      "graded": 141,
+      "pending": 0,
       "outside_headline": 2,
       "missed": 15,
       "result": {
         "first_season": 20262027,
         "last_season": 20262027,
-        "games": 136,
+        "games": 139,
         "unpredicted": 509,
         "model": {
-          "accuracy": 0.5073529411764706,
-          "log_loss": 0.6946644745750363,
-          "brier": 0.25100290119956614
+          "accuracy": 0.5035971223021583,
+          "log_loss": 0.6952030779193283,
+          "brier": 0.251268520773482
         },
         "baseline": {
-          "accuracy": 0.5588235294117647,
-          "log_loss": 0.6869165642221493,
-          "brier": 0.24688965664401596,
+          "accuracy": 0.5539568345323741,
+          "log_loss": 0.6876992319562851,
+          "brier": 0.24728014924949462,
           "p_home": 0.5401188707280832,
           "from_games": 13460
         }
@@ -34,6 +34,39 @@
     }
   },
   "recent": [
+    {
+      "game_id": 2026020654,
+      "game_date": "2027-01-01",
+      "home_team": "PIT",
+      "away_team": "MIN",
+      "p_home": 0.413778,
+      "home_score": 2,
+      "away_score": 5,
+      "home_win": 0,
+      "in_headline": true
+    },
+    {
+      "game_id": 2026020653,
+      "game_date": "2027-01-01",
+      "home_team": "SJS",
+      "away_team": "PHI",
+      "p_home": 0.550033,
+      "home_score": 1,
+      "away_score": 2,
+      "home_win": 0,
+      "in_headline": true
+    },
+    {
+      "game_id": 2026020652,
+      "game_date": "2027-01-01",
+      "home_team": "ANA",
+      "away_team": "NJD",
+      "p_home": 0.4377,
+      "home_score": 3,
+      "away_score": 1,
+      "home_win": 1,
+      "in_headline": true
+    },
     {
       "game_id": 2026020651,
       "game_date": "2027-01-01",
@@ -165,39 +198,6 @@
       "away_score": 1,
       "home_win": 1,
       "in_headline": true
-    },
-    {
-      "game_id": 2026020639,
-      "game_date": "2026-12-30",
-      "home_team": "BOS",
-      "away_team": "EDM",
-      "p_home": 0.456903,
-      "home_score": 1,
-      "away_score": 4,
-      "home_win": 0,
-      "in_headline": true
-    },
-    {
-      "game_id": 2026020638,
-      "game_date": "2026-12-30",
-      "home_team": "FLA",
-      "away_team": "BUF",
-      "p_home": 0.534217,
-      "home_score": 4,
-      "away_score": 3,
-      "home_win": 1,
-      "in_headline": true
-    },
-    {
-      "game_id": 2026020637,
-      "game_date": "2026-12-30",
-      "home_team": "NYI",
-      "away_team": "WSH",
-      "p_home": 0.466757,
-      "home_score": 2,
-      "away_score": 4,
-      "home_win": 0,
-      "in_headline": true
     }
   ],
   "ratings": [
@@ -218,20 +218,20 @@
       "rating": 1553.5
     },
     {
-      "team": "NJD",
-      "rating": 1545.0
+      "team": "MIN",
+      "rating": 1548.0
     },
     {
       "team": "OTT",
       "rating": 1544.2
     },
     {
-      "team": "MIN",
-      "rating": 1543.4
-    },
-    {
       "team": "DAL",
       "rating": 1539.8
+    },
+    {
+      "team": "NJD",
+      "rating": 1538.8
     },
     {
       "team": "FLA",
@@ -287,27 +287,27 @@
     },
     {
       "team": "ANA",
-      "rating": 1476.5
+      "rating": 1482.6
     },
     {
       "team": "LAK",
       "rating": 1473.8
     },
     {
-      "team": "SJS",
-      "rating": 1473.6
-    },
-    {
       "team": "PHI",
-      "rating": 1463.7
+      "rating": 1469.7
     },
     {
-      "team": "PIT",
-      "rating": 1457.9
+      "team": "SJS",
+      "rating": 1467.5
     },
     {
       "team": "CGY",
       "rating": 1454.0
+    },
+    {
+      "team": "PIT",
+      "rating": 1453.3
     },
     {
       "team": "DET",
